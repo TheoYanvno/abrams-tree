@@ -1,10 +1,10 @@
 # 📜 AbrahamsTree
 
-A React Bible study guide in deep red and gold, matching the Study Bible covers: daily reading plans, the whole Bible to read, prayers and prayer times, a world map of where the events of the Bible happened, a timeline of when the people of the Bible lived, and the Church calendar.
+A React Bible study guide in deep red and gold, matching the Study Bible covers: daily reading plans, the whole Bible to read, prayers and prayer times, a world map of where the events of the Bible happened, a timeline of when the people of the Bible lived, Christian stories and traditions, the lives of the saints, and the Church calendar.
 
 **Live app:** [theoyanvno.github.io/abrams-tree](https://theoyanvno.github.io/abrams-tree/)
 
-**Status:** finished. Reading plans, the Bible reader, translations side by side, prayers, the map with its historical context, the timeline from Adam to St. Paul, the Church calendar and the four-volume Study Bible all work.
+**Status:** finished. Reading plans, the Bible reader, translations side by side, prayers, the map with its historical context, the timeline from Adam to St. Paul, the Church calendar, the prayer library, Christian literature, the saints and the five-volume Study Bible all work.
 
 ## What it does
 
@@ -13,6 +13,7 @@ A React Bible study guide in deep red and gold, matching the Study Bible covers:
 - **📅 Study:** pick a reading plan (the whole Bible in a year, the New Testament in 90 days, the Gospels in 40 days, Psalms in a month or Proverbs a chapter a day) and a start date. Each day shows its chapters with links to read them in [SuperBook](https://theoyanvno.github.io/SuperBook/), a daily streak that waits for you in the morning, a progress bar, notes and prayers for each day, and a catch-up list for missed days.
 - **Compare translations:** read the day's chapters in two public-domain translations side by side (World English Bible, King James, American Standard, Douay-Rheims, Young's Literal, Bible in Basic English), lined up verse by verse. Tap a verse to highlight it.
 - **🙏 Pray:** the Orthodox hours of prayer through the day (morning, the Third, Sixth and Ninth Hours, evening and before sleep), each with a verse and the traditional prayers. Keep a prayer list, mark prayers answered and look back at them.
+- **Prayer library:** 53 Orthodox prayers in 16 categories (Daily Prayers, Health & Healing, Financial Hardship, Work & Education, Marriage & Family, Mental & Emotional, Protection, Scriptural Prayers, Repentance, Grief & Loss, Saints & Intercession, Liturgical Seasons, Travel & Safety, Thanksgiving, Spiritual Growth, Evening & Sleep), with a search. Each prayer has study notes: how it came about, where it draws from Scripture, the saint most known for it, and how to pray it. Links go to the OCA, GOARCH and *Orthodox Daily Prayers* for more.
 - **Prayer times:** choose the hours you want and download a calendar file. Your phone or computer then reminds you every day, even when AbrahamsTree is closed. While the page is open it can also show a notification.
 - **🗺️ Map:** 211 events at 88 places, from Noah's ark to the letter to Laodicea. Drag to pan, scroll or use + and − to zoom, filter by era or book, and press **Play in order** to fly through them one by one while a trail of footprints walks from each place to the next. The map is drawn like an old atlas: ink coastlines on parchment, wavy sea lines and a compass rose. Click a place to see what happened there, with links to each chapter. It also works from the keyboard (arrow keys and + / −).
 - **🏛️ Historical context:** under the map, a card for each of 13 periods, from Mesopotamia before Abraham to the early Church under Rome. Each one says which kingdom or empire held the region, who was in charge, the main culture, the religion of the region, and how the Hebrews, the Jews and later the Christians were seen by the people around them, with the Scriptures that show it. It follows along while the journey plays, and you can pick any period the chosen era passes through.
@@ -23,9 +24,11 @@ A React Bible study guide in deep red and gold, matching the Study Bible covers:
   - **God's time:** "one day is with the Lord as a thousand years" (2 Peter 3:8), so a band along the top marks every thousand years as one of God's days. Each person's life is also shown in God's time: Methuselah's 969 years are 23 hours 15 minutes of one day.
   - **Alive together:** tap a name to see who was alive at the same time, and read their chapter.
   - **A day with the Lord:** the week of creation as God's days (six days of making are 6,000 of our years, and with the seventh day of rest, 7,000 years), and the verses where God speaks of time, read with the thousand-year day.
+- **📚 Christian Literature:** 32 stories handed down about God, Christ and the Holy Spirit beyond the Bible: Holy Tradition (the Hospitality of Abraham, Christ's descent into Hades, St. Helen and the Cross), early Christian writings (Quo Vadis, the death of Isaiah), legends of the saints (St. George and the dragon, St. Christopher) and folk customs (red Pascha eggs, St. Basil's bread). Each one is marked by kind and says where it was first written down, which Scripture it touches, and honestly whether it is history.
+- **😇 The Saints:** 37 saints from the Theotokos and the apostles to St. Paisios and St. Porphyrios, each with their life, their feast, and how the Church came to call them a saint, plus how saints are recognized in the Orthodox Church: martyrs, confessors, and glorification today.
 - **🗓️ Calendar:** the next Great Feast and how many days away it is, every feast of the coming year by month (Pascha and the feasts that move with it are worked out for each year), and the fasting seasons.
 - **👤 Profile:** your plan, streak and progress, how many verses you have highlighted, days with notes and open prayer requests, and a button to clear it all from the device.
-- **📕 Study Bible:** the *AbrahamsTree Study Bible* prints the whole Bible (the World English Bible, with every book of the Orthodox Old Testament) in four 6 × 9 volumes of 13 weeks each, ready for Amazon KDP.
+- **📕 Study Bible:** the *AbrahamsTree Study Bible* prints the whole Bible (the World English Bible, with every book of the Orthodox Old Testament) in four 6 × 9 volumes of 13 weeks each, with a fifth volume of prayers, ready for Amazon KDP.
   - **Each week opens with two pages:** the week number, the lesson of the week, a saint's words and a short life of the saint, a "Did you know?" with an engraving by Gustave Doré, and the lesson plan with a checkbox for each day; then an introduction to any book that starts that week, a prayer to learn by heart over four weeks, and a map of that week's places, with open circles for every place the reading has already been.
   - **The end of every book:** a short summary and a timeline of the Bible's history with that book in black and the books read so far in grey.
   - **Room to write:** three lines for notes at the foot of every page of Scripture, and a page at the end of every week with three talking points to think about and discuss, and room for notes.
@@ -33,7 +36,8 @@ A React Bible study guide in deep red and gold, matching the Study Bible covers:
   - **Doré's engravings in the text:** 207 of Gustave Doré's Bible engravings sit beside the verses they show, and the app shows each week's pictures too.
   - **Then the Bible text itself,** day by day, in two columns.
   - **Each volume ends with:** the hours of prayer, a prayer list, that part's timeline and maps, and journal pages.
-  - **QR codes:** every week, hour, chart and map has one that opens the same spot in the app, and the app tells you which volume and page you're on.
+  - **Volume 5, the prayer book:** every prayer of the library on its own page with its study notes, in 16 parts, plus how to pray, a simple morning and evening rule, pages for the living and the departed, a prayer list, indexes of prayers and of Scripture, and journal pages.
+  - **Page links:** the app tells you which volume and page goes with each week, hour, prayer, chart and map. (The printed books carry no QR codes for now; `PRINT_QR` in the build tools turns them back on.)
 - Everything is saved in your browser, and it works on phones.
 
 ## Run it
@@ -44,6 +48,7 @@ npm start       # builds and serves it at http://localhost:8000
 npm test        # plans, progress, prayers, translations, the map, the historical periods, the timeline, the calendar and the SuperBook sync
 npm run build   # builds the site into docs/ for GitHub Pages
 npm run book    # builds the four Study Bible volumes into book/ and their page numbers into src/data/bookPages.json
+npm run prayerbook # builds Volume 5, the prayer book, into book/ and adds its page numbers to src/data/bookPages.json
 npm run cover   # builds each volume's KDP paperback cover (back, spine and front) into book/
 ```
 
@@ -57,11 +62,14 @@ It works the same on Windows, macOS and Linux (in the VS Code terminal on Window
 | `src/lib/plans.js`, `src/lib/progress.js` | Reading plans split evenly by day, streaks, completion and catch-up |
 | `src/lib/translations.js` | Chapters from bible-api.com, cached, with clear errors, lined up verse by verse; highlights |
 | `src/lib/prayers.js` | The hours of prayer, the prayer list, the next reminder, and the `.ics` calendar file |
+| `src/data/library.js`, `src/Library.jsx` | The prayer library: 16 categories, 53 prayers with their study notes, search, and its page on the Pray tab |
+| `src/data/literature.js`, `src/Stories.jsx` | Christian literature: the stories, their kind (tradition, early writing, legend, folklore), sources and Scripture |
+| `src/data/saints.js`, `src/Saints.jsx` | The saints: lives, feasts, how each was glorified, and how saints are recognized |
 | `src/lib/map.js`, `src/data/places.js` | Places and events, filtering, and the pan and zoom maths |
 | `src/data/history.js` | The 13 historical periods and which period each map event belongs to |
 | `src/lib/timeline.js`, `src/data/people.js` | Lives added up from Genesis, BC and AD dates, who was alive together, and God's time (a thousand years to a day) |
-| `src/lib/book.js`, `src/data/study.js` | The weeks of the plan, the links the QR codes open, the volume and page for each, and the study notes (introductions, quotes, prayers to learn, facts) |
-| `tools/parse_web.py`, `tools/build_book.mjs`, `tools/build_cover.mjs` | The World English Bible put into the Orthodox order, and the four volumes and their covers built from it |
+| `src/lib/book.js`, `src/data/study.js` | The weeks of the plan, the app link and the volume and page for each, and the study notes (introductions, quotes, prayers to learn, facts) |
+| `tools/parse_web.py`, `tools/build_book.mjs`, `tools/build_prayerbook.mjs`, `tools/build_cover.mjs` | The World English Bible put into the Orthodox order, the four Bible volumes, the prayer book, and their covers |
 | `tools/make_dore.py`, `src/lib/dore.js` | The Doré engravings: which verse each one belongs to, print copies for the book and small copies for the app |
 | `src/data/basemap.json` | Land, lakes and rivers from [Natural Earth](https://www.naturalearthdata.com/) (public domain), made by `tools/build_basemap.py` |
 
@@ -73,7 +81,7 @@ React, JavaScript, SVG, the Notifications API, iCalendar files, bible-api.com, N
 
 ## Credits
 
-Built with help from AI coding tools; every feature is reviewed and tested before it ships. Prayers are the traditional prayers of the Church, and verses are from the World English Bible, both in the public domain. Illustrations are engravings by Gustave Doré from *La Grande Bible de Tours* (1866, public domain); scans compiled by Felix Just, S.J., derived from AionianBible.org by Nainoia Inc.
+Built with help from AI coding tools; every feature is reviewed and tested before it ships. Prayers are the traditional prayers of the Church in our own English wording, verses are from the World English Bible (public domain), and prayers marked "Written for AbrahamsTree" are new. Illustrations are engravings by Gustave Doré from *La Grande Bible de Tours* (1866, public domain); scans compiled by Felix Just, S.J., derived from AionianBible.org by Nainoia Inc.
 
 ## License
 
