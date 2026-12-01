@@ -4,7 +4,7 @@
 //
 // The front is framed like a leather-bound Bible: a gold title, Gustave Doré's engraving of Abraham and the
 // three angels at Mamre (1866, public domain; the Old Testament image of the Holy Trinity) toned in gold, the
-// book's features on a parchment strip, and the free app on a phone. KDP adds the barcode at the bottom right
+// book's features on a parchment strip (no QR code or app for now). KDP adds the barcode at the bottom right
 // of the back, so that corner stays clear. Run with `npm run cover`; it writes
 // book/AbrahamsTree Study Bible - Volume N - cover.pdf.
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -14,6 +14,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { weeks, APP_URL } from '../src/lib/book.js';
 import { bookById } from '../src/lib/books.js';
+import { LIBRARY, CATEGORIES } from '../src/data/library.js';
 
 const require = createRequire(import.meta.url);
 const QRCode = require('./vendor/qrcode/index.js');
@@ -62,10 +63,10 @@ const FEATURES = [
   ['book', 'Weekly Lessons & Study Notes'],
   ['saint', 'Saints & Church Fathers'],
   ['map', 'Maps & Timelines'],
-  ['phone', 'Free Companion App'],
+  ['calendar', 'A Year of Daily Readings'],
 ];
 
-const coverHtml = (v, pages, range) => {
+const coverHtml = (v, pages, info) => {
   const SPINE = pages * PER_PAGE;
   const W = 2 * BLEED + 2 * TRIM_W + SPINE;
   const FRONT_X = BLEED + TRIM_W + SPINE;
@@ -92,7 +93,7 @@ body { width: ${W}in; height: ${H}in; position: relative; overflow: hidden; colo
 .vol { position: absolute; top: 2.72in; left: 0; right: 0; font-size: 9pt; letter-spacing: 0.2em; text-transform: uppercase; color: #e9c66e; }
 .art { position: absolute; top: 2.98in; left: 0.42in; width: 5.16in; height: 5.18in; border: 2px solid #d4ad55; overflow: hidden; border-radius: 0.06in; }
 .art img { position: absolute; left: -0.3in; top: -0.75in; width: 106%; }
-.feat { position: absolute; top: 7.18in; left: 0.62in; width: 3.62in; height: 0.86in; display: flex; background: rgba(246, 232, 196, 0.95);
+.feat { position: absolute; top: 7.18in; left: 0.62in; width: 4.76in; height: 0.86in; display: flex; background: rgba(246, 232, 196, 0.95);
   border: 1.4px solid #b88c3c; border-radius: 0.05in; color: #3a120d; }
 .feat div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 0.06in 0.02in 0; border-left: 0.6px solid #c9a564; }
 .feat div:first-child { border-left: 0; }
@@ -108,9 +109,9 @@ body { width: ${W}in; height: ${H}in; position: relative; overflow: hidden; colo
 /* spine */
 .spine { position: absolute; left: ${BLEED + TRIM_W}in; top: 0; width: ${SPINE}in; height: ${H}in; background: linear-gradient(90deg, #3e0d0a, #5c1712 50%, #3e0d0a);
   border-left: 1px solid #d4ad55; border-right: 1px solid #d4ad55; box-sizing: border-box; }
-.spine .txt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; font-size: 13pt; letter-spacing: 0.12em; color: #ecc96f; }
+.spine .txt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; font-size: ${Math.min(13, SPINE * 72 * 0.5).toFixed(1)}pt; letter-spacing: 0.12em; color: #ecc96f; }
 .spine .ocross { left: 50%; top: 0.55in; transform: translateX(-50%); }
-.spine .num { position: absolute; left: 0; right: 0; bottom: 0.6in; text-align: center; font-size: 15pt; color: #ecc96f; }
+.spine .num { position: absolute; left: 0; right: 0; bottom: 0.6in; text-align: center; font-size: ${Math.min(15, SPINE * 72 * 0.6).toFixed(1)}pt; color: #ecc96f; }
 /* back */
 .back { position: absolute; left: ${BLEED}in; top: ${BLEED}in; width: ${TRIM_W}in; height: ${TRIM_H}in; }
 .back .inner { position: absolute; left: 0.62in; right: 0.62in; top: 0.75in; }
@@ -125,53 +126,81 @@ body { width: ${W}in; height: ${H}in; position: relative; overflow: hidden; colo
 <div class="back">
   <div class="frame" style="left:0.22in;top:0.22in;right:0.22in;bottom:0.22in"></div>
   <div class="inner">
-    <h2>Read the whole Bible this year</h2>
-    <p>The AbrahamsTree Study Bible takes you through every book of the Orthodox Bible in 52 weeks, about four chapters a day, in four volumes. Volume ${v} holds weeks ${range.weeks}: ${range.from} to ${range.to}.</p>
+    <h2>${info.backTitle}</h2>
+    <p>${info.backIntro}</p>
     <ul>
-      <li>The complete World English Bible text, with the books of the Orthodox Old Testament</li>
-      <li>Each week: a lesson, a saint's words and life, a "Did you know?" and a lesson plan</li>
-      <li>A prayer to learn by heart, and a map that follows the reading week by week</li>
-      <li>Gustave Doré's engravings beside the stories they show</li>
-      <li>A summary and timeline at the end of every book</li>
-      <li>Notes lines on every page, and talking points at the end of every week</li>
-      <li>The Orthodox Faith: its history, beliefs, feasts and fasts, and how to become Orthodox</li>
+      ${info.bullets.map((b) => `<li>${b}</li>`).join('\n      ')}
     </ul>
-    <p>Every week has a QR code that opens the free AbrahamsTree app at the same spot: read in two translations side by side, pray the hours, and explore the map and timeline.</p>
+    <p>${info.backOutro}</p>
   </div>
-  <div class="qr">${qr(APP_URL, '0.9in')}<span>Scan to open the free AbrahamsTree app. It works in the browser on any phone or computer.</span></div>
   <div class="credit">Cover: Abraham and the three angels at Mamre (Genesis 18), engraving by Gustave Doré, 1866.</div>
 </div>
-<div class="spine">${cross('0.3in')}<div class="txt">AbrahamsTree Study Bible &nbsp;·&nbsp; ${AUTHOR}</div><div class="num">${v}</div></div>
+<div class="spine">${cross(`${Math.min(0.3, SPINE - 0.1).toFixed(3)}in`)}<div class="txt">AbrahamsTree Study Bible &nbsp;·&nbsp; ${AUTHOR}</div><div class="num">${v}</div></div>
 <div class="front">
   <div class="frame" style="left:0.18in;top:0.18in;right:0.18in;bottom:0.18in"></div>
   ${cross('0.34in', 'left:0.36in;top:0.34in')}
   ${cross('0.34in', 'right:0.36in;top:0.34in')}
   <div class="title"><span class="shade">AbrahamsTree</span><span>AbrahamsTree</span></div>
   ${branch}
-  <div class="sub">A Study Bible</div>
-  <div class="ribbon">The Whole Bible in a Year, Through the Faith and<br>Tradition of the Eastern Orthodox Church</div>
-  <div class="vol">Volume ${v} &nbsp;·&nbsp; Weeks ${range.weeks} &nbsp;·&nbsp; ${range.from} to ${range.to}</div>
+  <div class="sub">${info.sub}</div>
+  <div class="ribbon">${info.ribbon}</div>
+  <div class="vol">${info.volLine}</div>
   <div class="art"><img src="${ART}"></div>
-  <div class="feat">${FEATURES.map(([k, t]) => `<div>${icon(k)}<span>${t}</span></div>`).join('')}</div>
-  <div class="phone"><div class="screen"><img src="${APP_SHOT}"><div class="notch"></div></div></div>
+  <div class="feat">${info.features.map(([k, t]) => `<div>${icon(k)}<span>${t}</span></div>`).join('')}</div>
   <div class="by">${AUTHOR}</div>
 </div>
 </body></html>` };
 };
 
 const WEEKS = weeks();
+const QR_TEXT = 'Scan to open the free AbrahamsTree app. It works in the browser on any phone or computer.';
+const readingInfo = (v, range) => ({
+  sub: 'A Study Bible', features: FEATURES, qrText: QR_TEXT,
+  ribbon: 'The Whole Bible in a Year, Through the Faith and<br>Tradition of the Eastern Orthodox Church',
+  volLine: `Volume ${v} &nbsp;·&nbsp; Weeks ${range.weeks} &nbsp;·&nbsp; ${range.from} to ${range.to}`,
+  backTitle: 'Read the whole Bible this year',
+  backIntro: `The AbrahamsTree Study Bible takes you through every book of the Orthodox Bible in 52 weeks, about four chapters a day, in four volumes. Volume ${v} holds weeks ${range.weeks}: ${range.from} to ${range.to}.`,
+  bullets: ['The complete World English Bible text, with the books of the Orthodox Old Testament',
+    'Each week: a lesson, a saint\'s words and life, a "Did you know?" and a lesson plan',
+    'A prayer to learn by heart, and a map that follows the reading week by week',
+    'Gustave Doré\'s engravings beside the stories they show', 'A summary and timeline at the end of every book',
+    'Notes lines on every page, and talking points at the end of every week',
+    'The Orthodox Faith: its history, beliefs, feasts and fasts, and how to become Orthodox'],
+  backOutro: 'Every week opens with its lesson and a plan for each day, so a family, a class or a parish group can read the Bible together.',
+});
+// Volume 5 is the prayer book, built from the app's Prayer Library.
+const prayerInfo = () => ({
+  sub: 'The Prayer Book', qrText: 'Scan to open the Prayer Library in the free AbrahamsTree app, on any phone or computer.', link: '#pray/library',
+  features: [['church', 'Prayers for Every Need'], ['book', 'History & Scripture'], ['saint', 'The Saints Behind Them'], ['calendar', 'A Daily Rule of Prayer'], ['map', 'Index of Scripture']],
+  ribbon: 'Prayers of the Orthodox Church for Every Need,<br>With Their History, Scripture and Saints',
+  volLine: `Volume 5 &nbsp;·&nbsp; ${LIBRARY.length} Prayers in ${CATEGORIES.length} Parts`,
+  backTitle: 'Pray with the whole Church',
+  backIntro: `Volume 5 of the AbrahamsTree Study Bible is a prayer book and a study book in one: ${LIBRARY.length} prayers of the Orthodox Church in ${CATEGORIES.length} parts, from Daily Prayers and Health &amp; Healing to Grief &amp; Loss and Evening &amp; Sleep. Every prayer has its own page of study notes:`,
+  bullets: ['How the prayer came about, from the desert fathers to Mount Athos and Optina',
+    'Where it draws from Scripture, with every passage listed',
+    'The saint most known for it, and their story', 'How to pray it properly: when, how often, standing, bowing, and with what in mind',
+    'How to pray, and a simple rule of morning and evening prayer',
+    'Pages to remember the living and the departed, a prayer list, and indexes of prayers and Scripture'],
+  backOutro: 'Start with the simple rule of morning and evening prayer, and let your prayer grow from there.',
+});
 const label = (id) => bookById(id).label.replace(/ \(.*\)/, '');
 await mkdir('book', { recursive: true });
 let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.log('Playwright is needed to build the covers.'); process.exit(1); }
 const browser = await chromium.launch();
 const page = await browser.newPage();
-for (let v = 1; v <= 4; v++) {
+const only = process.argv.slice(2).map(Number).filter(Boolean);
+for (let v = 1; v <= 5; v++) {
+  if (only.length && !only.includes(v)) continue;
   const interior = `book/${NAME} - Volume ${v}.pdf`;
   const pages = Number(execFileSync('pdfinfo', [interior]).toString().match(/Pages:\s+(\d+)/)[1]);
-  const ws = WEEKS.slice((v - 1) * 13, v * 13);
-  const range = { weeks: `${(v - 1) * 13 + 1}–${v * 13}`, from: label(ws[0].days[0].chapters[0].book), to: label(ws.at(-1).days.at(-1).chapters.at(-1).book) };
-  const { W, SPINE, html } = coverHtml(v, pages, range);
+  let info;
+  if (v === 5) info = prayerInfo();
+  else {
+    const ws = WEEKS.slice((v - 1) * 13, v * 13);
+    info = readingInfo(v, { weeks: `${(v - 1) * 13 + 1}–${v * 13}`, from: label(ws[0].days[0].chapters[0].book), to: label(ws.at(-1).days.at(-1).chapters.at(-1).book) });
+  }
+  const { W, SPINE, html } = coverHtml(v, pages, info);
   const base = `book/${NAME} - Volume ${v} - cover`;
   await writeFile(`${base}.html`, html);
   await page.goto(pathToFileURL(resolve(`${base}.html`)).href, { waitUntil: 'load' });
