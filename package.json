@@ -9,7 +9,8 @@
     "start": "node build.mjs --serve",
     "test": "node --test \"test/*.test.js\"",
     "book": "node tools/build_book.mjs",
-    "cover": "node tools/build_cover.mjs"
+    "cover": "node tools/build_cover.mjs",
+    "prayerbook": "node tools/build_prayerbook.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
