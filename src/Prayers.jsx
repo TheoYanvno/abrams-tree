@@ -3,6 +3,7 @@ import { HOURS, hourById, currentHour, nextReminder, emptyList, addRequest, mark
   open, answered, prayerCalendar } from './lib/prayers.js';
 import { today } from './lib/plans.js';
 import { load, save } from './lib/storage.js';
+import Library from './Library.jsx';
 
 const LIST_KEY = 'abramstree.prayers';
 const TIMES_KEY = 'abramstree.prayerTimes';
@@ -45,9 +46,11 @@ export default function Prayers({ route = {} }) {
   };
   const add = (e) => { e.preventDefault(); setList((l) => addRequest(l, text, today())); setText(''); };
   const next = nextReminder(times);
+  const inLibrary = route.kind === 'library' || route.kind === 'prayer';
 
   return (
     <>
+      {inLibrary && <Library route={route} />}
       <section className="card" aria-labelledby="hour">
         <h2 id="hour">Pray now</h2>
         <div className="hours" role="tablist" aria-label="Hours of prayer">
@@ -71,6 +74,8 @@ export default function Prayers({ route = {} }) {
           ) : <p className="muted">Add people and needs to your prayer list below, and they'll show here.</p>}
         </div>
       </section>
+
+      {!inLibrary && <Library route={route} />}
 
       <section className="card" aria-labelledby="list">
         <h2 id="list">Prayer list</h2>
