@@ -8,6 +8,8 @@ import Timeline from './Timeline.jsx';
 import Calendar from './Calendar.jsx';
 import Profile from './Profile.jsx';
 import BookWeek from './BookWeek.jsx';
+import Stories from './Stories.jsx';
+import Saints from './Saints.jsx';
 import { parseRoute, pageFor } from './lib/book.js';
 
 // The Study tab also opens a week of the study book (#read/week/12) above your own plan.
@@ -26,6 +28,8 @@ const PAGES = [
   { id: 'pray', title: 'Prayers', Page: Prayers },
   { id: 'map', title: 'Biblical Map', Page: BibleMap, wide: true },
   { id: 'timeline', title: 'Bible Timeline', Page: Timeline, wide: true },
+  { id: 'stories', title: 'Christian Literature', Page: Stories },
+  { id: 'saints', title: 'The Saints', Page: Saints },
   { id: 'calendar', title: 'Calendar', Page: Calendar },
   { id: 'profile', title: 'Profile', Page: Profile },
 ];
@@ -65,7 +69,7 @@ export default function App() {
   const route = parseRoute(hash);
   const bookPage = pageFor(hash);
   const home = page.id === 'home';
-  const active = ['pray', 'map', 'timeline'].includes(page.id) ? 'home' : page.id;
+  const active = ['pray', 'map', 'timeline', 'stories', 'saints'].includes(page.id) ? 'home' : page.id;
 
   return (
     <div className={`app${home ? ' is-home' : ''}${page.wide ? ' wide' : ''}`}>

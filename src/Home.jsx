@@ -5,6 +5,8 @@ const ICONS = {
   bible: <path d="M3 6.5c3-1.4 6-1.4 9 .5 3-1.9 6-1.9 9-.5V19c-3-1.4-6-1.4-9 .5-3-1.9-6-1.9-9-.5zM12 7v12.5" />,
   cross: <path d="M12 3v18M7 8h10M9.5 21h5" />,
   pin: <><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></>,
+  book: <path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16zM5 16a3.5 3.5 0 0 1 3.5-3.5H19M9 8h6" />,
+  saint: <><circle cx="12" cy="8" r="3.3" /><circle cx="12" cy="8" r="6" strokeDasharray="2 2" /><path d="M5.5 21c.7-4.5 3.2-7 6.5-7s5.8 2.5 6.5 7" /></>,
   glass: <path d="M7 3.5h10M7 20.5h10M8 3.5c0 5 8 5.5 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 5.5-8 8.5s8 3.5 8 8.5" />,
 };
 
@@ -14,6 +16,8 @@ const TILES = [
   { href: '#pray', img: 'img/prayers.jpg', icon: 'cross', title: 'Prayers', text: 'Traditional and daily prayers for your spiritual life' },
   { href: '#map', img: 'img/map.jpg', icon: 'pin', title: 'Biblical Map', text: 'Explore key places in Scripture' },
   { href: '#timeline', img: 'img/timeline.jpg', icon: 'glass', title: 'Bible Timeline', text: 'Walk through God’s story from beginning to end' },
+  { href: '#stories', img: 'img/stories.jpg', icon: 'book', title: 'Christian Literature', text: 'Traditions, legends and stories handed down about God' },
+  { href: '#saints', img: 'img/saints.jpg', icon: 'saint', title: 'The Saints', text: 'Their lives, and how they became saints' },
 ];
 
 export default function Home() {

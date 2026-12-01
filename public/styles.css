@@ -135,6 +135,31 @@ blockquote cite { display: block; font-style: normal; color: var(--muted); font-
 .chip.on .muted { color: #4b3712; }
 .prayer h3 { margin: 14px 0 4px; font-size: 1.15rem; }
 .prayer p { margin: 0; font: 1.12rem/1.5 var(--serif); }
+/* prayer library */
+.library .libsearch { width: 100%; margin: 4px 0 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); font: inherit; }
+.ptiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 640px) { .ptiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ptile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 104px; padding: 12px 8px; text-align: center;
+  border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .18)); color: var(--ink);
+  text-decoration: none; font: 600 .95rem/1.2 var(--sans); }
+.ptile:hover { border-color: var(--gold); background: rgba(217, 180, 94, .12); }
+.ptile .ticon { font-size: 1.7rem; line-height: 1; }
+.ptile .count { font: 400 .78rem var(--sans); color: var(--muted); }
+.library .back { display: inline-block; margin-bottom: 8px; text-decoration: none; }
+.plist { list-style: none; padding: 0; margin: 0; }
+.plist li { border-top: 1px solid var(--line); }
+.plist a { display: block; padding: 10px 2px; color: var(--ink); text-decoration: none; }
+.plist a:hover b { color: var(--gold-hi); }
+.plist .muted { display: block; font-size: .9rem; margin-top: 2px; }
+.kind { display: inline-block; font: 600 .7rem var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--gold); vertical-align: 2px; }
+.kind.scripture { color: #f0d9a0; } .kind.written { color: var(--muted); }
+.study .ptext { background: var(--parch); color: var(--parch-ink); border-radius: 12px; padding: 14px 16px; margin: 10px 0 6px; }
+.study .ptext p { margin: 0 0 8px; font: 1.15rem/1.5 var(--serif); } .study .ptext p:last-child { margin: 0; }
+.study h4, .howto h4 { margin: 16px 0 4px; font: 700 .8rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.study .refs { padding-left: 18px; margin: 0; } .study .refs li { margin-bottom: 4px; }
+.study .also { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .study .also .chip { text-decoration: none; font-size: .85rem; }
+.howto { margin: 16px 0 8px; } .howto summary { cursor: pointer; color: var(--gold-hi); font-weight: 600; } .howto p { margin: 0; }
 .add { display: flex; gap: 8px; }
 .add input { flex: 1; }
 .add .primary { margin-top: 0; }
