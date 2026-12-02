@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { SAINTS, BLURBS, saintById } from '../src/data/saints.js';
-import { saintFeasts, mainFeast, nextFeast, comingSaints, saintsOn, category, grouped, CATEGORIES } from '../src/lib/saints.js';
+import { saintFeasts, mainFeast, nextFeast, comingSaints, saintsOn, category, grouped, sortName, CATEGORIES } from '../src/lib/saints.js';
 
 test('every saint has a card line and a category', () => {
   for (const s of SAINTS) {
@@ -23,8 +23,11 @@ test('feast days, fixed and moving', () => {
 });
 
 test('the saints whose feasts come next, and who is remembered on a day', () => {
-  assert.deepStrictEqual(comingSaints('2026-12-02', 3).map((x) => x.s.id), ['porphyrios', 'nicholas', 'spyridon']);
-  assert.deepStrictEqual(saintsOn('2026-12-20').map((s) => s.id).sort(), ['ignatius', 'john-kronstadt']);
+  const next = comingSaints('2026-12-02', 5);
+  assert.strictEqual(next[0].f.date, '2026-12-02');
+  assert.ok(next.some((x) => x.s.id === 'porphyrios'));
+  assert.ok(next.every((x, i) => i === 0 || next[i - 1].f.date <= x.f.date));
+  assert.ok(['ignatius', 'john-kronstadt'].every((id) => saintsOn('2026-12-20').some((s) => s.id === id)));
 });
 
 test('sorting by feast, category and A to Z keeps every saint once', () => {
@@ -33,5 +36,6 @@ test('sorting by feast, category and A to Z keeps every saint once', () => {
     assert.strictEqual(all.length, SAINTS.length, by);
   }
   assert.strictEqual(grouped(SAINTS, 'feast')[0].title, 'January');
-  assert.strictEqual(grouped(SAINTS, 'az')[0].saints[0].id, 'anthony');
+  const az = grouped(SAINTS, 'az').flatMap((g) => g.saints).map(sortName);
+  assert.ok(az.every((n, i) => i === 0 || az[i - 1].localeCompare(n) <= 0));
 });

@@ -48,7 +48,7 @@ export function comingSaints(today, n = 3, list = SAINTS) {
 /** The saints remembered on one day, for the calendar. */
 export const saintsOn = (date, list = SAINTS) => list.filter((s) => saintFeasts(s, +date.slice(0, 4)).some((f) => f.date === date));
 
-export const CATEGORIES = ['The Theotokos', 'Prophets', 'Martyrs', 'Equal-to-the-Apostles', 'Holy Hierarchs', 'Monastics', 'Righteous'];
+export const CATEGORIES = ['The Theotokos', 'Apostles', 'Prophets', 'Martyrs', 'Equal-to-the-Apostles', 'Holy Hierarchs', 'Monastics', 'Righteous'];
 
 /** Which of CATEGORIES a saint belongs to, from the kind of saint the data names first. */
 export function category(s) {
@@ -56,6 +56,7 @@ export function category(s) {
   if (/Mother of God/.test(k)) return 'The Theotokos';
   if (/Prophet/.test(k)) return 'Prophets';
   if (/martyr/i.test(k)) return 'Martyrs';
+  if (/\bApostle\b|Evangelist/.test(k)) return 'Apostles';
   if (/Equal-to-the-Apostles|Enlightener|Apostle/.test(k)) return 'Equal-to-the-Apostles';
   if (/Hierarch/.test(k)) return 'Holy Hierarchs';
   if (/Venerable|Abbot|Monk/.test(k)) return 'Monastics';

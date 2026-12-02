@@ -1,6 +1,8 @@
 // Icon-style portraits of the saints, drawn in SVG: gold ground, halo, and each saint's traditional look
 // (a bishop's omophorion, a monk's hood, the Theotokos' red veil with three stars, St. George's armor).
-// Drawn for AbrahamsTree; no outside images.
+// Drawn for AbrahamsTree; no outside images. Saints without a look of their own get one from their kind of holiness.
+import { saintById } from './data/saints.js';
+import { category } from './lib/saints.js';
 
 const SKIN = { light: '#d9a777', olive: '#c48d5c', dark: '#6f4428' };
 const HAIR = { white: '#ece7dc', grey: '#a39d93', brown: '#5b3a22', dark: '#2a1a12', red: '#7a3b1c' };
@@ -124,7 +126,7 @@ function Attr({ kind, x, y, s = 1 }) {
 function Figure({ cx, top, s = 1, look, attr }) {
   const k = (v) => v * s;
   const hy = top + k(26);
-  const robe = look.robe || { hierarch: '#8e2b22', monk: '#3a2b26', priest: '#6b3f7a', deacon: '#c9b27a', royal: '#7a2a5a', warrior: '#9c2a22', prophet: '#6e5634', martyr: '#9c2a22', ascetic: '#6e4f33' }[look.type] || '#8e2b22';
+  const robe = look.robe || { hierarch: '#8e2b22', monk: '#3a2b26', priest: '#6b3f7a', deacon: '#c9b27a', royal: '#7a2a5a', warrior: '#9c2a22', prophet: '#6e5634', martyr: '#9c2a22', ascetic: '#6e4f33', apostle: '#2f5e9e' }[look.type] || '#8e2b22';
   const body = `M${cx - k(34)} ${top + k(130)} q${k(2)} ${k(-62)} ${k(14)} ${k(-80)} q${k(20)} ${k(-12)} ${k(40)} 0 q${k(12)} ${k(18)} ${k(14)} ${k(80)}z`;
   const parts = [];
   if (look.type === 'woman' || look.type === 'nun' || (look.type === 'royal' && look.woman)) {
@@ -148,6 +150,8 @@ function Figure({ cx, top, s = 1, look, attr }) {
       parts.push(<path key="armor" d={`M${cx - k(18)} ${top + k(52)} q${k(18)} ${k(-6)} ${k(36)} 0 v${k(46)} q${k(-18)} ${k(8)} ${k(-36)} 0z`} fill="#b9a074" stroke="#6e5634" strokeWidth={k(0.8)} />);
       parts.push(<path key="cloak" d={`M${cx + k(14)} ${top + k(50)} q${k(18)} ${k(30)} ${k(20)} ${k(80)} h${k(-14)} q${k(-2)} ${k(-50)} ${k(-14)} ${k(-74)}z`} fill="#b3261e" />);
     }
+    if (look.type === 'apostle') parts.push(<path key="mantle" d={`M${cx - k(34)} ${top + k(130)} q${k(4)} ${k(-50)} ${k(24)} ${k(-74)} q${k(14)} ${k(30)} ${k(6)} ${k(74)}z M${cx + k(14)} ${top + k(52)} q${k(16)} ${k(30)} ${k(20)} ${k(78)} h${k(-12)}z`} fill="#9c2a22" />);
+    if (look.type === 'martyr') parts.push(<path key="cloak" d={`M${cx + k(10)} ${top + k(50)} q${k(22)} ${k(30)} ${k(24)} ${k(80)} h${k(-16)} q${k(-2)} ${k(-50)} ${k(-8)} ${k(-74)}z`} fill="#6e1814" />);
     if (look.type === 'prophet') parts.push(<path key="mantle" d={`M${cx - k(34)} ${top + k(130)} q${k(4)} ${k(-50)} ${k(24)} ${k(-74)} q${k(14)} ${k(30)} ${k(6)} ${k(74)}z`} fill="#3f6b48" />);
     if (look.type === 'royal') parts.push(<path key="loros" d={`M${cx - k(6)} ${top + k(52)} h${k(12)} v${k(78)} h${k(-12)}z`} fill="#d9b45e" />);
     if (look.type === 'priest') parts.push(<path key="cross" d={`M${cx} ${top + k(62)} v${k(14)} M${cx - k(5)} ${top + k(67)} h${k(10)}`} stroke="#e8c96c" strokeWidth={k(2)} />);
@@ -195,9 +199,40 @@ function Theotokos() {
   );
 }
 
+const pick = (id, list) => list[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7) % list.length];
+
+/** A look for any saint from the data: their kind of holiness and whether the saint is a man or a woman. */
+export function lookFor(id) {
+  if (LOOK[id]) return LOOK[id];
+  const s = saintById(id);
+  if (!s) return { type: 'monk', hair: 'grey', beard: 'full', attr: 'cross' };
+  const one = (sex, salt) => {
+    const k = `${id}${salt}`;
+    const cat = category(s);
+    if (sex === 'f') {
+      if (cat === 'Monastics') return { type: 'nun', habit: pick(k, ['#2a2020', '#3a2a2a', '#4a3a30']), attr: pick(k, ['cross', 'scroll']) };
+      if (/Queen|Empress|Princess|Grand Duchess/.test(s.kind)) return { type: 'royal', woman: true };
+      return { type: 'woman', veil: cat === 'Martyrs' ? '#9c2a22' : pick(k, ['#7a2a5a', '#3f5a7a', '#5a3a6a', '#8e4a2a']), under: pick(k, ['#2d5a3c', '#3b2a4a', '#21406b']), attr: cat === 'Martyrs' ? 'cross' : 'none' };
+    }
+    const hair = pick(k, ['white', 'grey', 'brown', 'dark']);
+    const beard = pick(`${k}b`, ['short', 'full', 'long']);
+    if (/King|Emperor|Prince|Tsar/.test(s.kind)) return { type: 'royal', hair: 'brown', beard: 'short', attr: 'cross' };
+    if (cat === 'Holy Hierarchs' || /Hieromartyr|Bishop/.test(s.kind)) return { type: 'hierarch', hair, beard, attr: 'gospel' };
+    if (cat === 'Monastics') return { type: 'monk', hair, beard, hat: pick(`${k}h`, [undefined, 'hood', 'skufia']), attr: 'scroll' };
+    if (cat === 'Apostles') return { type: 'apostle', hair, beard, attr: pick(`${k}a`, ['scroll', 'gospel']) };
+    if (cat === 'Prophets') return { type: 'prophet', hair: pick(k, ['white', 'grey']), beard: 'long', attr: 'scroll' };
+    if (cat === 'Martyrs') return { type: 'martyr', hair: pick(k, ['brown', 'dark']), beard: pick(`${k}b`, ['none', 'short']), attr: 'cross' };
+    if (/Priest|Archpriest/.test(s.kind)) return { type: 'priest', hair, beard: 'full', attr: 'cross' };
+    if (/Fool/.test(s.kind)) return { type: 'ascetic', hair: 'grey' };
+    return { type: 'apostle', hair, beard, attr: 'scroll' };
+  };
+  const sex = s.sex || 'm';
+  return sex.length === 2 ? { type: 'pair', a: one(sex[0], 'a'), b: one(sex[1], 'b'), attr: 'cross' } : one(sex, '');
+}
+
 /** The icon of one saint: `id` is the saint's id in src/data/saints.js. */
 export default function SaintIcon({ id, label, className = 'saint-icon' }) {
-  const look = LOOK[id] || { type: 'monk', hair: 'grey', beard: 'full', attr: 'cross' };
+  const look = lookFor(id);
   const g = `g-${id}`;
   return (
     <svg className={className} viewBox="0 0 120 150" role="img" aria-label={label ? `Icon of ${label}` : undefined} aria-hidden={label ? undefined : true}>

@@ -10,9 +10,11 @@ export const HOW_SAINTS = [
   ['Kinds of saints', 'The Church names saints by the shape of their holiness: apostles, prophets, martyrs and new martyrs, confessors, holy hierarchs (bishops), venerable monastics, righteous laypeople, unmercenary healers, fools-for-Christ, and the Equal-to-the-Apostles who brought whole nations to Christ.'],
 ];
 
+import { MORE } from './saintsMore.js';
+
 const S = (id, name, kind, lived, feast, place, life, how, known) => ({ id, name, kind, lived, feast, place, life, how, known });
 
-export const SAINTS = [
+const CORE = [
   S('theotokos', 'The Most Holy Theotokos', 'Mother of God', '1st century', 'August 15 (Dormition); also September 8, November 21, March 25', 'Nazareth and Jerusalem',
     'Mary, daughter of the righteous Joachim and Anna, said yes to God at the Annunciation and became the Mother of Christ. She stood at the Cross, was with the apostles at Pentecost (Acts 1:14), and, the Church\'s tradition says, lived her last years in the care of St. John. Orthodox Christians honor her as Theotokos, "God-bearer", the name defended by the Council of Ephesus in 431.',
     'She was honored from the beginning: Elizabeth called her "the mother of my Lord" (Luke 1:43), and Mary herself said, "all generations will call me blessed" (Luke 1:48). Her falling asleep, the Dormition, has been kept as a feast since at least the 500s.',
@@ -164,10 +166,9 @@ export const SAINTS = [
 ];
 
 export const saintById = (id) => SAINTS.find((s) => s.id === id);
-export const SAINT_KINDS = [...new Set(SAINTS.map((s) => s.kind))];
 
 // One line for each saint's card on the Saints page.
-export const BLURBS = {
+const CORE_BLURBS = {
   theotokos: 'The Mother of God, who said yes to God and bore Christ into the world.',
   'john-baptist': 'The Forerunner who baptized Christ in the Jordan and pointed to the Lamb of God.',
   stephen: 'The first martyr, who died praying for those who stoned him.',
@@ -206,3 +207,8 @@ export const BLURBS = {
   porphyrios: 'A clairvoyant elder of Athens who taught that Christ is joy.',
   matrona: 'Born blind, she prayed and counseled the people of Moscow through hard years.',
 };
+
+/** Every saint: the ones above, then the many more in saintsMore.js. */
+export const SAINTS = [...CORE, ...MORE];
+export const BLURBS = { ...CORE_BLURBS, ...Object.fromEntries(MORE.map((s) => [s.id, s.blurb])) };
+export const SAINT_KINDS = [...new Set(SAINTS.map((s) => s.kind))];

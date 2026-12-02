@@ -36,8 +36,15 @@ def verses_in(book, ch):
     return out
 
 
+ONE_CHAPTER = {b for b, chs in BIBLE.items() if len(chs) == 1}
+
+
 def check(book, spec):
-    """Problems with one reference ('John 14:16–17; 15:26'), as a list of strings."""
+    """Problems with one reference ('John 14:16–17; 15:26'), as a list of strings. In a book of one chapter,
+    'Philemon 16' means verse 16. A range is checked at both ends only, since translations leave out a few verses
+    (the WEB has no Acts 8:37)."""
+    if book in ONE_CHAPTER and ':' not in spec:
+        spec = '1:' + spec
     problems, chapter = [], None
     for part in re.split(r'\s*[,;]\s*', spec):
         if ':' in part:
@@ -53,10 +60,9 @@ def check(book, spec):
             continue
         if vv:
             a, _, b = vv.replace('–', '-').partition('-')
-            for v in range(int(a), int(b or a) + 1):
+            for v in {int(a), int(b or a)}:
                 if v not in have:
                     problems.append(f'{book} {chapter} has no verse {v}')
-                    break
     return problems
 
 
