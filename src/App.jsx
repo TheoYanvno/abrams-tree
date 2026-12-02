@@ -12,6 +12,7 @@ import Stories from './Stories.jsx';
 import Saints from './Saints.jsx';
 import StudyBible from './StudyBible.jsx';
 import Search from './Search.jsx';
+import Atlas, { AtlasTabs } from './Atlas.jsx';
 import { parseRoute, pageFor } from './lib/book.js';
 
 // The Study tab also opens a week of the study book (#read/week/12) above your own plan.
@@ -30,8 +31,9 @@ const PAGES = [
   { id: 'read', title: 'Bible Study', nav: 'Bible Study', group: 'Daily Faith', icon: 'study', Page: Read },
   { id: 'pray', title: 'Prayers', nav: 'Prayers', group: 'Daily Faith', icon: 'pray', Page: Prayers },
   { id: 'search', title: 'Search', nav: 'Search', group: 'Daily Faith', icon: 'search', Page: Search },
-  { id: 'map', title: 'Biblical Map', nav: 'Biblical Map', group: 'Explore', icon: 'map', Page: BibleMap, wide: true },
-  { id: 'timeline', title: 'Bible Timeline', nav: 'Timeline', group: 'Explore', icon: 'glass', Page: Timeline, wide: true },
+  { id: 'atlas', title: 'Biblical Atlas & Timeline', nav: 'Atlas & Timeline', group: 'Explore', icon: 'map', Page: Atlas, wide: true, ownTitle: true },
+  { id: 'map', title: 'Interactive Map', nav: 'Interactive Map', group: 'Explore', icon: 'map', Page: BibleMap, wide: true, hidden: true },
+  { id: 'timeline', title: 'Biblical Timeline', nav: 'Biblical Timeline', group: 'Explore', icon: 'glass', Page: Timeline, wide: true, hidden: true },
   { id: 'stories', title: 'Christian Literature', nav: 'Literature', group: 'Explore', icon: 'books', Page: Stories, wide: true },
   { id: 'saints', title: 'Lives of the Saints', nav: 'Saints', group: 'Explore', icon: 'saints', Page: Saints, wide: true, ownTitle: true },
   { id: 'calendar', title: 'Church Calendar', nav: 'Church Calendar', group: 'Explore', icon: 'calendar', Page: Calendar, wide: true },
@@ -79,8 +81,8 @@ function Sidebar({ current, onPick }) {
       {GROUPS.map((g) => (
         <div key={g} className="side-group">
           <p className="side-label">{g}</p>
-          {PAGES.filter((p) => p.group === g).map((p) => (
-            <a key={p.id} href={`#${p.id}`} onClick={onPick} aria-current={p.id === current ? 'page' : undefined}>
+          {PAGES.filter((p) => p.group === g && !p.hidden).map((p) => (
+            <a key={p.id} href={`#${p.id}`} onClick={onPick} aria-current={p.id === current || (p.id === 'atlas' && ['map', 'timeline'].includes(current)) ? 'page' : undefined}>
               <Icon name={p.icon} /><span>{p.nav}</span>
             </a>
           ))}
@@ -122,11 +124,12 @@ export default function App() {
         <main>
           {!home && (
             <div className="page-head">
-              <p className="crumbs"><a href="#home">{page.group}</a> / {page.nav}</p>
+              <p className="crumbs"><a href="#home">{page.group}</a> / {page.hidden ? <><a href="#atlas">Atlas &amp; Timeline</a> / </> : null}{page.nav}</p>
               {!page.ownTitle && <h1 className="page-title">{page.title}</h1>}
             </div>
           )}
           {bookPage && <p className="book-page">📕 This goes with Volume {bookPage.volume}, page {bookPage.page} of the AbrahamsTree Study Bible.</p>}
+          {['map', 'timeline'].includes(page.id) && <AtlasTabs current={page.id} />}
           <Page key={hash} route={route} />
           {!home && (
             <footer className="muted">

@@ -37,7 +37,7 @@ const Ico = ({ n }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="tr
 
 const EXPLORE = [
   ['Holy Scripture', '#bible', 'img/bible.jpg'], ['Study Bible', '#book', 'img/study.jpg'], ['Prayer Library', route('pray', 'library'), 'img/prayers.jpg'],
-  ['Lives of the Saints', '#saints', 'img/saints.jpg'], ['Biblical Atlas', '#map', 'img/map.jpg'], ['Biblical Timeline', '#timeline', 'img/timeline.jpg'],
+  ['Lives of the Saints', '#saints', 'img/saints.jpg'], ['Biblical Atlas', '#atlas', 'img/map.jpg'], ['Biblical Timeline', '#timeline', 'img/timeline.jpg'],
   ['Religious Literature', '#stories', 'img/stories.jpg'], ['Christian Traditions', route('stories', 'kind', 'tradition'), 'dore/162.jpg'],
   ['Church Calendar', '#calendar', 'dore/198.jpg'], ['Study Plans', '#read', 'dore/175.jpg'],
 ];
