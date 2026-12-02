@@ -4,11 +4,14 @@ import { superbookLink, bookById } from './lib/books.js';
 import { empty, markDone, unmark, setNote, streak, completion, missed } from './lib/progress.js';
 import { load, save } from './lib/storage.js';
 import Translations from './Translations.jsx';
+import PrayerStudy from './PrayerStudy.jsx';
+import CrossProgress from './CrossProgress.jsx';
+import ConfirmReset from './ConfirmReset.jsx';
 
 const PLAN_KEY = 'abramstree.plan';
 const progressKey = (planId) => `abramstree.progress.${planId}`;
 
-export default function ReadingPlan() {
+function BibleReading() {
   const [setup, setSetup] = useState(() => load(PLAN_KEY, null));   // { planId, start }
   const [planId, setPlanId] = useState(PLANS[0].id);
   const [start, setStart] = useState(today());
@@ -56,16 +59,17 @@ export default function ReadingPlan() {
 
   return (
     <>
-      <section className="stats" aria-label="Your progress">
-        <div><strong>{streak(progress, now)}</strong> day streak 🔥</div>
-        <div><strong>{stats.done}</strong> of {stats.total} days read</div>
-        <div className="bar" role="progressbar" aria-valuenow={stats.percent} aria-valuemin="0" aria-valuemax="100">
-          <span style={{ width: `${stats.percent}%` }} />
-        </div>
+      <section className="card study-progress" aria-label="Your progress">
+        <p className="kicker-sm">Your progress</p>
+        <h2>{plan.name}</h2>
+        <CrossProgress percent={stats.percent} label={`Progress in ${plan.name}`} />
+        <p className="progress-line"><b>{stats.done}</b> of {stats.total} days read · <b>{streak(progress, now)}</b> day streak 🔥</p>
+        <ConfirmReset what={plan.name} detail={`This clears the ${stats.done} days marked read and your notes for this plan.`}
+          onReset={() => { setProgress(empty()); setViewing(null); }} />
       </section>
 
       <section className="card" aria-labelledby="reading">
-        <h2 id="reading">{plan.name}</h2>
+        <h2 id="reading">Today&rsquo;s reading</h2>
         {shown < 0 && <p>Your plan starts on {setup.start}. Day 1 will show here then.</p>}
         {shown >= days.length && <p>You've reached the end of this plan. Well done! 🎉</p>}
         {shown >= 0 && shown < days.length && (
@@ -119,6 +123,24 @@ export default function ReadingPlan() {
       {shown >= 0 && shown < days.length && <Translations chapters={days[shown]} />}
 
       <button className="link" onClick={change}>Choose a different plan</button>
+    </>
+  );
+}
+
+const TAB_KEY = 'abramstree.studyTab';
+
+/** The Study tab: your Bible reading plan, or studying the prayers. */
+export default function Study() {
+  const [tab, setTab] = useState(() => load(TAB_KEY, 'bible'));
+  useEffect(() => { save(TAB_KEY, tab); }, [tab]);
+  return (
+    <>
+      <div className="study-tabs" role="tablist" aria-label="What to study">
+        {[['bible', '📖 Bible reading'], ['prayers', '🙏 Prayers']].map(([id, label]) => (
+          <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</button>
+        ))}
+      </div>
+      {tab === 'bible' ? <BibleReading /> : <PrayerStudy />}
     </>
   );
 }

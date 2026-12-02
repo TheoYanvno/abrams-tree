@@ -24,13 +24,13 @@ const Read = ({ route }) => (
 const PAGES = [
   { id: 'home', title: 'Home', Page: Home },
   { id: 'bible', title: 'Read the Bible', Page: Bible },
-  { id: 'read', title: 'Bible Study Plans', Page: Read },
+  { id: 'read', title: 'Study', Page: Read },
   { id: 'pray', title: 'Prayers', Page: Prayers },
   { id: 'map', title: 'Biblical Map', Page: BibleMap, wide: true },
   { id: 'timeline', title: 'Bible Timeline', Page: Timeline, wide: true },
   { id: 'stories', title: 'Christian Literature', Page: Stories },
-  { id: 'saints', title: 'The Saints', Page: Saints },
-  { id: 'calendar', title: 'Calendar', Page: Calendar },
+  { id: 'saints', title: 'The Saints', Page: Saints, wide: true },
+  { id: 'calendar', title: 'Calendar', Page: Calendar, wide: true },
   { id: 'profile', title: 'Profile', Page: Profile },
 ];
 
