@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { planById, schedule, dayNumber, today } from './lib/plans.js';
 import { empty, streak, completion } from './lib/progress.js';
-import { emptyList, open } from './lib/prayers.js';
+import { emptyStudy } from './lib/prayerStudy.js';
 import { load } from './lib/storage.js';
 
-/** Your journey so far: the plan you are on, your streak, highlights and prayer requests. Everything stays on this device. */
+/** Your journey so far: the plan you are on, your streak, highlights and the prayers you have studied. Everything stays on this device. */
 export default function Profile() {
   const [cleared, setCleared] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -16,7 +16,7 @@ export default function Profile() {
   const now = today();
   const day = setup ? dayNumber(setup.start, now) + 1 : 0;
   const highlights = Object.keys(load('abramstree.highlights', {})).length;
-  const prayers = load('abramstree.prayers', emptyList());
+  const studied = Object.keys(load('abramstree.prayerStudy', emptyStudy()).studied).length;
   const notes = Object.keys(progress.notes).length;
 
   const clear = () => {
@@ -58,9 +58,9 @@ export default function Profile() {
         <div className="stat-grid">
           <div><strong>{highlights}</strong><span>highlighted verses</span></div>
           <div><strong>{notes}</strong><span>days with notes</span></div>
-          <div><strong>{open(prayers).length}</strong><span>open prayer requests</span></div>
+          <div><strong>{studied}</strong><span>prayers studied</span></div>
         </div>
-        <p><a href="#pray">Prayer requests ›</a> &nbsp; <a href="#bible">Read the Bible ›</a></p>
+        <p><a href="#read">Study the prayers ›</a> &nbsp; <a href="#bible">Read the Bible ›</a></p>
       </section>
 
       <section className="card">
@@ -70,10 +70,10 @@ export default function Profile() {
 
       <section className="card">
         <h2>Start over</h2>
-        {cleared ? <p>Your plan, notes, highlights and prayer requests have been cleared from this device.</p> : !confirm ? (
+        {cleared ? <p>Your plan, notes, highlights and studied prayers have been cleared from this device.</p> : !confirm ? (
           <button className="ghost" onClick={() => setConfirm(true)}>Clear my data on this device</button>
         ) : (
-          <p>This removes your plan, notes, highlights and prayer requests, and can’t be undone.
+          <p>This removes your plan, notes, highlights and studied prayers, and can’t be undone.
             <br /><button className="primary danger" onClick={clear}>Yes, clear everything</button> <button className="link" onClick={() => setConfirm(false)}>Keep my data</button></p>
         )}
       </section>

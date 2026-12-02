@@ -7,8 +7,13 @@ const PLACE_KEY = 'abramstree.reader';
 const MARK_KEY = 'abramstree.highlights';
 
 /** Read any chapter of the Bible in a public-domain translation; tap a verse to highlight it. */
-export default function Bible() {
-  const [place, setPlace] = useState(() => load(PLACE_KEY, { book: 'Genesis', chapter: 1, translation: 'web' }));
+export default function Bible({ route = {} }) {
+  const [place, setPlace] = useState(() => {
+    const saved = load(PLACE_KEY, { book: 'Genesis', chapter: 1, translation: 'web' });
+    const b = route.kind && bookById(route.kind);
+    const c = Number(route.id);
+    return b && c >= 1 && c <= b.chapters ? { ...saved, book: b.id, chapter: c } : saved;   // #bible/<book>/<chapter>
+  });
   const [marks, setMarks] = useState(() => load(MARK_KEY, {}));
   const [state, setState] = useState({ status: 'loading' });
   const book = bookById(place.book) ?? BOOKS[0];

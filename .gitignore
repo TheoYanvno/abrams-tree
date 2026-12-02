@@ -1,3 +1,4 @@
 node_modules
 __pycache__/
 book/
+tools/data/content.json

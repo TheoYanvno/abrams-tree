@@ -669,3 +669,10 @@ blockquote { border-left-color: var(--gold); }
 .story-page p { margin: 0; }
 .eyebrow { margin: 0; font: 600 .78rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .lit-right .cross-bar { flex-wrap: wrap; justify-content: flex-start; } .lit-right .cross-bar svg { width: 16px; }
+.big-search { width: 100%; margin-bottom: 12px; } .big-search input { font-size: 1.15rem; }
+.link.inline { margin: 0; }
+.results { list-style: none; padding: 0; margin: 8px 0 0; }
+.results li { padding: 10px 0; border-top: 1px solid #ead8b0; }
+.results a { font: 700 1.2rem var(--serif); margin-left: 8px; text-decoration: none; }
+.results p { margin: 4px 0 0; color: #4e3a2a; }
+.kind.k-bible { color: #7d1d18; } .kind.k-saint { color: #5a3a10; } .kind.k-prayer { color: #2f4f6e; }

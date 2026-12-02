@@ -10,7 +10,9 @@
     "test": "node --test \"test/*.test.js\"",
     "book": "node tools/build_book.mjs",
     "cover": "node tools/build_cover.mjs",
-    "prayerbook": "node tools/build_prayerbook.mjs"
+    "prayerbook": "node tools/build_prayerbook.mjs",
+    "search-index": "node tools/export_content.mjs && node tools/py.mjs tools/build_search_index.py",
+    "check-refs": "node tools/export_content.mjs && node tools/py.mjs tools/check_references.py"
   },
   "dependencies": {
     "react": "^19.2.0",

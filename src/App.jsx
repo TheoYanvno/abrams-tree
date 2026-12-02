@@ -11,6 +11,7 @@ import BookWeek from './BookWeek.jsx';
 import Stories from './Stories.jsx';
 import Saints from './Saints.jsx';
 import StudyBible from './StudyBible.jsx';
+import Search from './Search.jsx';
 import { parseRoute, pageFor } from './lib/book.js';
 
 // The Study tab also opens a week of the study book (#read/week/12) above your own plan.
@@ -28,6 +29,7 @@ const PAGES = [
   { id: 'bible', title: 'Read the Bible', nav: 'Holy Bible', group: 'Daily Faith', icon: 'bible', Page: Bible },
   { id: 'read', title: 'Bible Study', nav: 'Bible Study', group: 'Daily Faith', icon: 'study', Page: Read },
   { id: 'pray', title: 'Prayers', nav: 'Prayers', group: 'Daily Faith', icon: 'pray', Page: Prayers },
+  { id: 'search', title: 'Search', nav: 'Search', group: 'Daily Faith', icon: 'search', Page: Search },
   { id: 'map', title: 'Biblical Map', nav: 'Biblical Map', group: 'Explore', icon: 'map', Page: BibleMap, wide: true },
   { id: 'timeline', title: 'Bible Timeline', nav: 'Timeline', group: 'Explore', icon: 'glass', Page: Timeline, wide: true },
   { id: 'stories', title: 'Christian Literature', nav: 'Literature', group: 'Explore', icon: 'books', Page: Stories, wide: true },
@@ -44,6 +46,7 @@ const I = {
   study: <><circle cx="12" cy="12" r="8.5" /><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z" /></>,
   calendar: <><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 13.5h2M14 13.5h2M8 16.5h2" /></>,
   profile: <><circle cx="12" cy="8.5" r="3.8" /><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" /></>,
+  search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></>,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   pray: <path d="M12 3.5c-1 2.5-1 5 0 7.5M12 11l-4.5 4.5a2.5 2.5 0 0 0 3.5 3.5l1-1 1 1a2.5 2.5 0 0 0 3.5-3.5L12 11M7 13l-3 3M17 13l3 3" />,
   map: <path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13" />,
@@ -114,7 +117,7 @@ export default function App() {
         <header className="topbar">
           <button className="round" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Icon name="menu" /></button>
           <span className="top-title">{home ? 'AbrahamsTree' : page.nav}</span>
-          <a className="round" href="#calendar" aria-label="Upcoming feasts"><Icon name="bell" /></a>
+          <a className="round" href="#search" aria-label="Search"><Icon name="search" /></a>
         </header>
         <main>
           {!home && (

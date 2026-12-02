@@ -44,6 +44,14 @@ export default function Calendar() {
   const weeks = monthGrid(year, month);
   const great = upcoming(now).filter((f) => f.great);
   const next = great[0];
+  // The next two weeks: the Church's feasts and the saints' days, each once, soonest first.
+  const soon = [];
+  for (let i = 0; i <= 14; i++) {
+    const d = new Date(Date.parse(`${now}T12:00:00Z`) + i * 86400000).toISOString().slice(0, 10);
+    const fs = feastsOn(d);
+    for (const f of fs) soon.push({ date: d, name: f.name.replace(/\s*\(.*\)$/, ''), great: f.great });
+    for (const s of saintsOn(d)) if (!fs.some((f) => f.name.includes(s.name.replace(/^Sts?\. /, '').split(' ')[0]))) soon.push({ date: d, name: s.name, saint: s.id });
+  }
 
   return (
     <div className="cal-layout">
@@ -94,17 +102,20 @@ export default function Calendar() {
           <p className="when">{longDate(next.date)} · {away(daysUntil(now, next.date)).toLowerCase()}</p>
         </section>
         <section className="card">
-          <h2 id="holidays">Important holidays</h2>
-          <ul className="holidays">
-            {great.map((f) => (
-              <li key={f.date + f.name}>
-                <button className="link" onClick={() => { setYm([+f.date.slice(0, 4), +f.date.slice(5, 7)]); setPicked(f.date); }}>
-                  <span className="hd-date"><b>{MONTHS[+f.date.slice(5, 7) - 1].slice(0, 3)}</b><span>{+f.date.slice(8)}</span></span>
-                  <span className="hd-name">{f.name}<span className="muted">{away(daysUntil(now, f.date))}</span></span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <h2 id="holidays">Important Upcoming Holidays</h2>
+          <p className="muted small">Feasts and saints' days in the next two weeks.</p>
+          {soon.length ? (
+            <ul className="holidays">
+              {soon.map((f) => (
+                <li key={f.date + f.name}>
+                  <button className="link" onClick={() => { setYm([+f.date.slice(0, 4), +f.date.slice(5, 7)]); setPicked(f.date); }}>
+                    <span className="hd-date"><b>{MONTHS[+f.date.slice(5, 7) - 1].slice(0, 3)}</b><span>{+f.date.slice(8)}</span></span>
+                    <span className="hd-name">{f.name}{f.great && <span className="badge">Great Feast</span>}<span className="muted">{away(daysUntil(now, f.date))}</span></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : <p>No feasts in the next two weeks.</p>}
         </section>
         <section className="card">
           <h2>Fasting seasons</h2>
