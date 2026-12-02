@@ -29,3 +29,21 @@ test('dates for people', () => {
   assert.strictEqual(longDate('2027-05-02'), 'Sunday, May 2, 2027');
   assert.strictEqual(daysUntil('2026-11-24', '2026-12-25'), 31);
 });
+
+import { monthGrid, feastsOn, fastOn } from '../src/lib/calendar.js';
+
+test('a month grid starts on Sunday and holds every day of the month', () => {
+  const weeks = monthGrid(2026, 12);
+  assert.strictEqual(weeks[0][0], '2026-11-29');
+  assert.ok(weeks.every((w) => w.length === 7));
+  assert.ok(weeks.flat().includes('2026-12-31'));
+});
+
+test('feasts and fasts on a day', () => {
+  assert.deepStrictEqual(feastsOn('2027-05-02').map((f) => f.great), [true]);
+  assert.strictEqual(fastOn('2026-12-02').name, 'The Nativity Fast');
+  assert.strictEqual(fastOn('2027-03-15').name, 'Great Lent');        // Clean Monday 2027
+  assert.strictEqual(fastOn('2027-05-05').kind, 'free');              // Bright Week
+  assert.strictEqual(fastOn('2027-07-07').name, 'Wednesday fast');
+  assert.strictEqual(fastOn('2027-07-08'), null);
+});

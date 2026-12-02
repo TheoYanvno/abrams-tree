@@ -63,3 +63,54 @@ export function longDate(isoDate) {
 
 /** Whole days from one date to another (both 'YYYY-MM-DD'). */
 export const daysUntil = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
+
+/** The weeks of a month for a calendar grid, Sunday first: 'YYYY-MM-DD' strings, with days of the months around it. */
+export function monthGrid(year, month) {
+  const first = utc(year, month, 1);
+  const start = addDays(first, -first.getUTCDay());
+  const weeks = [];
+  for (let d = start; weeks.length < 6; ) {
+    const week = [];
+    for (let i = 0; i < 7; i++, d = addDays(d, 1)) week.push(iso(d));
+    weeks.push(week);
+    if (d.getUTCMonth() !== month - 1) break;
+  }
+  return weeks;
+}
+
+/** The Great Feasts and other feasts of the Church on one day, as { name, text, great }. */
+export function feastsOn(date, data = ORTHODOXY) {
+  const year = +date.slice(0, 4);
+  const all = [
+    ['Pascha', data.pascha[0], data.pascha[1], true],
+    ...data.feasts.map(([when, name, text]) => [when, name, text, true]),
+    ...data.otherFeasts.map(([when, name, text]) => [when, name, text, false]),
+  ];
+  return all.filter(([when]) => iso(feastDate(when, year)) === date).map(([, name, text, great]) => ({ name, text, great }));
+}
+
+/**
+ * Whether a day is a fast, as { kind, name } or null. kind is 'season' (a fasting season), 'day' (a Wednesday or
+ * Friday, or a strict fast day) or 'free' (a week when the Church does not fast at all).
+ */
+export function fastOn(date) {
+  const year = +date.slice(0, 4);
+  const d = utc(year, +date.slice(5, 7), +date.slice(8, 10));
+  const p = pascha(year);
+  const from = (n) => addDays(p, n);
+  const between = (a, b) => d >= a && d <= b;
+  const md = date.slice(5);
+  if (md >= '12-25' || md <= '01-04') return { kind: 'free', name: 'The Twelve Days of Christmas: no fasting' };
+  if (between(from(1), from(6))) return { kind: 'free', name: 'Bright Week: no fasting' };
+  if (between(from(50), from(55))) return { kind: 'free', name: 'The week after Pentecost: no fasting' };
+  if (between(from(-69), from(-64))) return { kind: 'free', name: 'The week after the Publican and the Pharisee: no fasting' };
+  if (between(from(-55), from(-49))) return { kind: 'season', name: 'Cheesefare Week: no meat' };
+  if (between(from(-48), from(-1))) return { kind: 'season', name: d >= from(-6) ? 'Holy Week' : 'Great Lent' };
+  const apostles = from(57);
+  if (d >= apostles && md <= '06-28') return { kind: 'season', name: 'The Apostles\' Fast' };
+  if (md >= '08-01' && md <= '08-14') return { kind: 'season', name: 'The Dormition Fast' };
+  if (md >= '11-15' && md <= '12-24') return { kind: 'season', name: 'The Nativity Fast' };
+  if (['01-05', '08-29', '09-14'].includes(md)) return { kind: 'day', name: 'A strict fast day' };
+  if (d.getUTCDay() === 3 || d.getUTCDay() === 5) return { kind: 'day', name: d.getUTCDay() === 3 ? 'Wednesday fast' : 'Friday fast' };
+  return null;
+}
