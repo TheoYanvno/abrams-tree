@@ -8,6 +8,7 @@ const HAIR = { white: '#ece7dc', grey: '#a39d93', brown: '#5b3a22', dark: '#2a1a
 // type: hierarch | monk | nun | woman | martyr | warrior | prophet | deacon | royal | priest
 // beard: none | short | long | full | wild ; hat: mitre | klobuk-white | klobuk-black | skufia | kamilavka | crown | shepherd | hood
 const LOOK = {
+  christ: { type: 'christ' },
   theotokos: { type: 'theotokos' },
   'john-baptist': { type: 'prophet', hair: 'brown', beard: 'wild' },
   stephen: { type: 'deacon', hair: 'brown', beard: 'none' },
@@ -162,6 +163,24 @@ function Figure({ cx, top, s = 1, look, attr }) {
   return <g>{parts}</g>;
 }
 
+function Christ() {
+  return (
+    <g>
+      <circle cx="60" cy="48" r="30" fill="#f3d37a" stroke="#9c7631" strokeWidth="1.2" />
+      <path d="M57 18h6v20h-6zM30 45h22v6H30zM68 45h22v6H68z" fill="#b3261e" opacity=".85" />
+      <text x="22" y="30" fontSize="10" fontFamily="Georgia, serif" fill="#7d1d18" fontWeight="700">IC</text>
+      <text x="86" y="30" fontSize="10" fontFamily="Georgia, serif" fill="#7d1d18" fontWeight="700">XC</text>
+      <path d="M26 150q2-60 14-80q20-12 40 0q12 20 14 80z" fill="#8e2b22" />
+      <path d="M26 150q2-58 16-80q10 8 12 30q-4 24-6 50z M80 70q12 20 14 80h-14q-2-40 0-80z" fill="#21406b" />
+      <path d="M55 72h10l-2 78h-6z" fill="#d9b45e" opacity=".8" />
+      <Face x={60} y={50} look={{ skin: 'light', hair: 'brown', beard: 'full' }} />
+      <path d="M48 44q-3 12-1 22M72 44q3 12 1 22" stroke="#5b3a22" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <Attr kind="gospel" x={76} y={104} s={1.15} />
+      <g fill="#d9a777"><ellipse cx="68" cy="114" rx="4.5" ry="3.2" /><path d="M40 112v-10q0-3 2.4-3t2.4 3v10zM45 112v-12q0-3 2.4-3t2.4 3v12z" /><ellipse cx="45" cy="114" rx="6" ry="4.5" /></g>
+    </g>
+  );
+}
+
 function Theotokos() {
   return (
     <g>
@@ -193,6 +212,8 @@ export default function SaintIcon({ id, label, className = 'saint-icon' }) {
           <Figure cx={36} top={22} s={0.78} look={look.a} attr={look.attr} />
           <Figure cx={84} top={22} s={0.78} look={look.b} attr="none" />
         </>
+      ) : look.type === 'christ' ? (
+        <Christ />
       ) : look.type === 'theotokos' ? (
         <><circle cx="60" cy="52" r="30" fill="#f3d37a" stroke="#9c7631" strokeWidth="1.2" /><Theotokos /></>
       ) : (

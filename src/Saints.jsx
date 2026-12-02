@@ -100,7 +100,9 @@ export default function Saints({ route = {} }) {
   let list = SAINTS.filter((s) => words.every((w) => `${s.name} ${s.kind} ${s.place} ${s.life} ${s.feast}`.toLowerCase().includes(w)));
   if (sort === 'category' && cat) list = list.filter((s) => category(s) === cat);
   const groups = grouped(list, sort === 'all' ? 'none' : sort);
-  const coming = comingSaints(now, 3);
+  const coming = comingSaints(now, 4);
+  const featured = coming[0];
+  const next3 = coming.slice(1);
   const when = (date) => { const d = daysUntil(now, date); return d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : `In ${d} days`; };
 
   return (
@@ -109,7 +111,7 @@ export default function Saints({ route = {} }) {
         <Window seed={0} />
         <div className="saints-title">
           <svg className="arc" viewBox="0 0 160 40" aria-hidden="true"><path d="M10 38Q80-8 150 38" fill="none" stroke="currentColor" strokeWidth="2.5" /><path d="M80 8v26M71 16h18" stroke="currentColor" strokeWidth="3.5" /></svg>
-          <div className="title-row"><Laurel /><h2>Saints</h2><Laurel flip /></div>
+          <div className="title-row"><Laurel /><h1>Saints</h1><Laurel flip /></div>
           <p>Explore the lives, virtues, and feasts of the saints.</p>
         </div>
         <Window seed={3} />
@@ -143,11 +145,20 @@ export default function Saints({ route = {} }) {
       </div>
 
       {!q && sort === 'all' && (
-        <section aria-labelledby="featured">
-          <h2 className="divider" id="featured"><span>Featured Saints</span></h2>
-          <p className="divider-note">Their feasts come next</p>
-          <div className="saint-grid">{coming.map(({ s, f }) => <SaintCard key={s.id} s={s} note={when(f.date)} />)}</div>
-        </section>
+        <>
+          <section className="featured-saint" aria-labelledby="featured">
+            <SaintIcon id={featured.s.id} label={featured.s.name} className="saint-icon fs-icon" />
+            <div className="fs-body">
+              <p className="eyebrow">Featured Saint · {when(featured.f.date)}</p>
+              <h2 id="featured">{featured.s.name}</h2>
+              <p className="kindline">{featured.s.kind}</p>
+              <p>{BLURBS[featured.s.id]} {featured.s.known}</p>
+              <a className="profile-btn big" href={`#saints/saint/${featured.s.id}`}>Read Biography <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <h2 className="divider"><span>Feasts Coming Up</span></h2>
+          <div className="saint-grid">{next3.map(({ s, f }) => <SaintCard key={s.id} s={s} note={when(f.date)} />)}</div>
+        </>
       )}
 
       {groups.map(({ title, saints }) => (

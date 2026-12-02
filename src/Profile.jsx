@@ -65,7 +65,7 @@ export default function Profile() {
 
       <section className="card">
         <h2>The Study Bible</h2>
-        <p>AbrahamsTree goes with the <em>AbrahamsTree Study Bible</em>: the whole Bible in a year, in four volumes, with saints, prayers, maps and Doré’s engravings. The QR codes in the book open the matching page here.</p>
+        <p>AbrahamsTree goes with the <em>AbrahamsTree Study Bible</em>: the whole Bible in a year, in four volumes, with saints, prayers, maps and Doré’s engravings. Every week of the book has its own page here, under <a href="#book">Study Bible</a>.</p>
       </section>
 
       <section className="card">
