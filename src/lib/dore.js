@@ -35,3 +35,14 @@ export function platesByChapter() {
 }
 
 export const PLATE_COUNT = Object.keys(PLATES).length;
+
+/** The plate nearest a chapter: in its book, the last one at or before the chapter, else the first after it. */
+export function plateNear(book, chapter) {
+  const inBook = Object.entries(PLATES).filter(([, p]) => p.book === book).sort((a, b) => a[1].chapter - b[1].chapter);
+  if (!inBook.length) return null;
+  const before = inBook.filter(([, p]) => p.chapter <= chapter).at(-1);
+  return plate((before || inBook[0])[0]);
+}
+
+/** The image file of a plate in the app. */
+export const plateImage = (p) => `dore/${String(p.n).padStart(3, '0')}.jpg`;

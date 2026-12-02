@@ -522,7 +522,7 @@ blockquote { border-left-color: var(--gold); }
   background: linear-gradient(90deg, rgba(60, 15, 12, .96) 0, rgba(80, 22, 16, .86) 45%, rgba(80, 30, 16, .45) 100%), url(img/hero.jpg) right 30% / cover;
   border-bottom: 3px solid var(--gold); }
 @media (min-width: 980px) { .hero2 { border-radius: 0 0 18px 18px; } }
-.hero-christ { max-width: 220px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); border-radius: 6px; }
+.hero-christ { width: 100%; max-width: 220px; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); border-radius: 6px; border: 3px solid #d9b45e; }
 .hero2-text { text-align: center; }
 .hero2-cross { font-size: 2rem; color: #e8c96c; line-height: 1; }
 .hero2-brand { margin: 2px 0 6px; font: 600 1.6rem var(--serif); color: #fff3dc; letter-spacing: .02em; }
@@ -554,7 +554,7 @@ blockquote { border-left-color: var(--gold); }
 .dcard { display: grid; justify-items: center; align-content: start; gap: 3px; padding: 10px 12px 14px; text-align: center; border-radius: 12px; background: var(--card); border: 1px solid #dcc18a; box-shadow: 0 3px 10px rgba(80, 40, 10, .1); }
 .dcard-art { width: 100%; height: 120px; overflow: hidden; border-radius: 8px; margin-bottom: 6px; }
 .dcard-art img { width: 100%; height: 100%; object-fit: cover; }
-.dcard-art.saint-art { display: grid; place-items: center; background: linear-gradient(#e8c96c, #b0832f); }
+.dcard-art.saint-art { display: grid; place-items: center; background: #e8dcc0; }
 .dcard-art.saint-art .saint-icon { width: 92px; box-shadow: none; }
 .dcard-label { margin: 0; font: 700 .82rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--wine); }
 .dcard h3 { margin: 0; font-size: 1.35rem; }
@@ -748,3 +748,10 @@ blockquote { border-left-color: var(--gold); }
   .period-list button small { display: none; }
 }
 .at-strip { position: relative; }
+
+/* saint pictures: Doré engravings, and drawings toned to match them */
+.saint-icon.engraving { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; background: #e8dcc0; border: 1px solid #8a6a3a; }
+.saint-icon.drawn .ink { filter: grayscale(1) sepia(.55) contrast(1.35) brightness(.98); }
+.saint-icon.drawn { background: #e8dcc0; }
+.lit-art.engraving { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 30%; border: 1px solid #8a6a3a; }
+.lit-art.drawn { filter: grayscale(1) sepia(.55) contrast(1.2); }

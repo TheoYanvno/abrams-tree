@@ -29,7 +29,7 @@ function Story({ s, onRead }) {
     <article className="story-page">
       <a className="back" href="#stories">‹ All works</a>
       <div className="story-head">
-        <LitArt kind={s.kind} className="lit-art story-art" />
+        <LitArt story={s} className="lit-art story-art" />
         <div>
           <p className="eyebrow">{themeName(s.theme)}</p>
           <h1>{s.title}</h1>
@@ -95,7 +95,7 @@ export default function Stories({ route = {} }) {
             <>
               <h2 className="divider"><span>Featured Work</span></h2>
               <a className="lit-featured" href={`#stories/story/${featured.id}`}>
-                <LitArt kind={featured.kind} className="lit-art feat-art" />
+                <LitArt story={featured} className="lit-art feat-art" />
                 <span className="lf-body">
                   <Kind kind={featured.kind} />
                   <b>{featured.title}</b>
@@ -116,7 +116,7 @@ export default function Stories({ route = {} }) {
           <div className={view === 'grid' ? 'lib-grid' : 'lib-list'}>
             {list.map((s) => (
               <a key={s.id} href={`#stories/story/${s.id}`} className="lib-card">
-                <LitArt kind={s.kind} />
+                <LitArt story={s} />
                 <span className="lc-body">
                   <b>{s.title}</b>
                   <span className="lc-kind">{KINDS[s.kind].label}{read[s.id] && ' · ✓ read'}</span>

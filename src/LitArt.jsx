@@ -1,10 +1,25 @@
-// Small emblems for the kinds of Christian literature: a cross in an arch for Holy Tradition, a scroll with the
+import { plate, plateImage } from './lib/dore.js';
+
+// The picture for a story of Christian literature: Doré's engraving of the Scripture passage the story touches,
+// or, when it touches none he engraved, an emblem of its kind.
+// The emblems: a cross in an arch for Holy Tradition, a scroll with the
 // Chi-Rho for early writings, a spear and shield for legends of the saints, and a red Pascha egg for folk customs.
 const BG = { tradition: '#7d1d18', early: '#5a4022', legend: '#2f4f6e', folk: '#3f6b48' };
 
-export default function LitArt({ kind, className = 'lit-art' }) {
+// Stories whose scene, or the Bible scene behind them, Doré engraved: story id → plate number in dore.json.
+const STORY_PLATES = {
+  'abraham-idols': 11, 'mamre-trinity': 12, 'isaiah-saw': 110, 'jeremiah-ark': 114, 'cave-ox-ass': 162, 'animals-kneel': 162,
+  'palm-egypt': 164, dismas: 215, 'adam-skull': 212, 'red-egg': 220, 'theophany-water': 168, 'axion-gabriel': 161, 'john-oil': 236,
+};
+
+/** The Doré plate for a story whose scene he engraved, or null. */
+export const storyPlate = (story) => (story && STORY_PLATES[story.id] ? plate(STORY_PLATES[story.id]) : null);
+
+export default function LitArt({ story, kind = story?.kind, className = 'lit-art' }) {
+  const p = storyPlate(story);
+  if (p) return <img className={`${className} engraving`} src={plateImage(p)} alt="" title={`${p.title}, Gustave Doré`} loading="lazy" />;
   return (
-    <svg className={className} viewBox="0 0 100 80" aria-hidden="true">
+    <svg className={`${className} drawn`} viewBox="0 0 100 80" aria-hidden="true">
       <defs><radialGradient id={`la-${kind}`} cx="50%" cy="40%" r="70%"><stop offset="0" stopColor="#f6dc8c" /><stop offset="1" stopColor="#c8963c" /></radialGradient></defs>
       <rect width="100" height="80" fill={`url(#la-${kind})`} />
       <rect x="4" y="4" width="92" height="72" fill="none" stroke={BG[kind]} strokeWidth="2" />

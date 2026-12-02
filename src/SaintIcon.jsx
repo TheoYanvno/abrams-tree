@@ -3,6 +3,8 @@
 // Drawn for AbrahamsTree; no outside images. Saints without a look of their own get one from their kind of holiness.
 import { saintById } from './data/saints.js';
 import { category } from './lib/saints.js';
+import { SAINT_PLATES } from './data/saintPlates.js';
+import { plate, plateImage } from './lib/dore.js';
 
 const SKIN = { light: '#d9a777', olive: '#c48d5c', dark: '#6f4428' };
 const HAIR = { white: '#ece7dc', grey: '#a39d93', brown: '#5b3a22', dark: '#2a1a12', red: '#7a3b1c' };
@@ -230,32 +232,47 @@ export function lookFor(id) {
   return sex.length === 2 ? { type: 'pair', a: one(sex[0], 'a'), b: one(sex[1], 'b'), attr: 'cross' } : one(sex, '');
 }
 
-/** The icon of one saint: `id` is the saint's id in src/data/saints.js. */
+/** The Doré engraving of a saint who appears in the Bible, or null. */
+export const saintPlate = (id) => (SAINT_PLATES[id] ? plate(SAINT_PLATES[id]) : null);
+
+/**
+ * The picture of one saint: Doré's engraving where the saint is in a Bible scene, otherwise a portrait drawn in the
+ * same ink-and-paper manner. `id` is the saint's id in src/data/saints.js.
+ */
 export default function SaintIcon({ id, label, className = 'saint-icon' }) {
+  const p = saintPlate(id);
+  if (p) {
+    return <img className={`${className} engraving`} src={plateImage(p)} alt={label ? `${label}: ${p.title}, engraving by Gustave Doré` : ''} title={`${p.title}, Gustave Doré`} loading="lazy" />;
+  }
   const look = lookFor(id);
-  const g = `g-${id}`;
   return (
-    <svg className={className} viewBox="0 0 120 150" role="img" aria-label={label ? `Icon of ${label}` : undefined} aria-hidden={label ? undefined : true}>
+    <svg className={`${className} drawn`} viewBox="0 0 120 150" role="img" aria-label={label ? `Drawing of ${label}` : undefined} aria-hidden={label ? undefined : true}>
       <defs>
-        <radialGradient id={g} cx="50%" cy="35%" r="75%"><stop offset="0" stopColor="#f6dc8c" /><stop offset=".6" stopColor="#d9ad4f" /><stop offset="1" stopColor="#a87b2d" /></radialGradient>
+        <radialGradient id="paper" cx="50%" cy="35%" r="80%"><stop offset="0" stopColor="#f4ead2" /><stop offset=".7" stopColor="#e6d6b0" /><stop offset="1" stopColor="#cdb685" /></radialGradient>
+        <pattern id="hatch" patternUnits="userSpaceOnUse" width="2.4" height="2.4" patternTransform="rotate(35)"><path d="M0 0v2.4" stroke="#2a1d10" strokeWidth=".45" /></pattern>
+        <pattern id="hatch2" patternUnits="userSpaceOnUse" width="3" height="3" patternTransform="rotate(-50)"><path d="M0 0v3" stroke="#2a1d10" strokeWidth=".35" /></pattern>
       </defs>
-      <rect width="120" height="150" fill={`url(#${g})`} />
-      {look.type === 'pair' ? (
-        <>
-          <circle cx="36" cy="46" r="20" fill="#f3d37a" stroke="#9c7631" strokeWidth="1" />
-          <circle cx="84" cy="46" r="20" fill="#f3d37a" stroke="#9c7631" strokeWidth="1" />
-          <Figure cx={36} top={22} s={0.78} look={look.a} attr={look.attr} />
-          <Figure cx={84} top={22} s={0.78} look={look.b} attr="none" />
-        </>
-      ) : look.type === 'christ' ? (
-        <Christ />
-      ) : look.type === 'theotokos' ? (
-        <><circle cx="60" cy="52" r="30" fill="#f3d37a" stroke="#9c7631" strokeWidth="1.2" /><Theotokos /></>
-      ) : (
-        <><circle cx="60" cy="40" r="27" fill="#f3d37a" stroke="#9c7631" strokeWidth="1.2" /><Figure cx={60} top={14} look={look} /></>
-      )}
-      <rect x="2" y="2" width="116" height="146" fill="none" stroke="#7d1d18" strokeWidth="3" />
-      <rect x="6" y="6" width="108" height="138" fill="none" stroke="#f4dc98" strokeWidth=".8" />
+      <rect width="120" height="150" fill="url(#paper)" />
+      <rect width="120" height="150" fill="url(#hatch2)" opacity=".18" />
+      <g className="ink">
+        {look.type === 'pair' ? (
+          <>
+            <circle cx="36" cy="46" r="20" fill="none" stroke="#3a2a18" strokeWidth=".8" strokeDasharray="1.5 1.2" />
+            <circle cx="84" cy="46" r="20" fill="none" stroke="#3a2a18" strokeWidth=".8" strokeDasharray="1.5 1.2" />
+            <Figure cx={36} top={22} s={0.78} look={look.a} attr={look.attr} />
+            <Figure cx={84} top={22} s={0.78} look={look.b} attr="none" />
+          </>
+        ) : look.type === 'christ' ? (
+          <Christ />
+        ) : look.type === 'theotokos' ? (
+          <><circle cx="60" cy="52" r="30" fill="none" stroke="#3a2a18" strokeWidth=".8" strokeDasharray="1.5 1.2" /><Theotokos /></>
+        ) : (
+          <><circle cx="60" cy="40" r="27" fill="none" stroke="#3a2a18" strokeWidth=".8" strokeDasharray="1.5 1.2" /><Figure cx={60} top={14} look={look} /></>
+        )}
+      </g>
+      <rect width="120" height="150" fill="url(#hatch)" opacity=".28" style={{ mixBlendMode: 'multiply' }} />
+      <rect x="3" y="3" width="114" height="144" fill="none" stroke="#3a2a18" strokeWidth="1.4" />
+      <rect x="6" y="6" width="108" height="138" fill="none" stroke="#3a2a18" strokeWidth=".5" />
     </svg>
   );
 }

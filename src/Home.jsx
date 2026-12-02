@@ -95,7 +95,7 @@ export default function Home() {
   return (
     <div className="home2">
       <section className="hero2">
-        <div className="hero2-icon"><SaintIcon id="christ" label="Christ the Teacher" className="saint-icon hero-christ" /></div>
+        <div className="hero2-icon"><img className="hero-christ" src="dore/187.jpg" alt="The Transfiguration, engraving by Gustave Doré" title="The Transfiguration, Gustave Doré" /></div>
         <div className="hero2-text">
           <span className="hero2-cross" aria-hidden="true">✝</span>
           <p className="hero2-brand">AbrahamsTree</p>
@@ -172,7 +172,7 @@ export default function Home() {
             <ul className="lit-list">
               {lit.map((s) => (
                 <li key={s.id}><a href={route('stories', 'story', s.id)}>
-                  <LitArt kind={s.kind} />
+                  <LitArt story={s} />
                   <span><b>{s.title}</b><span>{KINDS[s.kind].label}: {firstLine(s.story, 80)}</span></span>
                   <i aria-hidden="true">›</i>
                 </a></li>
