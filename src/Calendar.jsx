@@ -1,56 +1,118 @@
+import { useState } from 'react';
 import { ORTHODOXY } from './data/orthodoxy.js';
-import { upcoming, longDate, daysUntil } from './lib/calendar.js';
+import { upcoming, longDate, daysUntil, monthGrid, feastsOn, fastOn } from './lib/calendar.js';
+import { saintsOn, MONTHS } from './lib/saints.js';
 import { today } from './lib/plans.js';
 
-const MONTH = (d) => new Date(`${d}T12:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// The Church calendar: a month you can page through, every day marked with its feasts, saints and fasts, and
+// beside it the Great Feasts of the coming year. Tap a day to see what the Church keeps on it.
 
-/** The feasts of the coming year, the next one first, and the fasting seasons. */
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const away = (n) => (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`);
+
+function DayDetail({ date }) {
+  const feasts = feastsOn(date);
+  const saints = saintsOn(date);
+  const fast = fastOn(date);
+  return (
+    <section className="card day-detail" aria-live="polite">
+      <h2>{longDate(date)}</h2>
+      {fast && <p className={`fast-tag ${fast.kind}`}>{fast.name}</p>}
+      {feasts.map((f) => (
+        <div key={f.name} className="day-feast">
+          <h3>{f.name}{f.great && <span className="badge">Great Feast</span>}</h3>
+          <p>{f.text}</p>
+        </div>
+      ))}
+      {saints.length > 0 && (
+        <>
+          <h4>Saints remembered</h4>
+          <ul className="day-saints">{saints.map((s) => <li key={s.id}><a href={`#saints/saint/${s.id}`}>{s.name}</a> <span className="muted">{s.kind}</span></li>)}</ul>
+        </>
+      )}
+      {!feasts.length && !saints.length && <p className="muted">No great feast or saint from AbrahamsTree's lists falls on this day. The full calendar of the Church remembers saints every day.</p>}
+    </section>
+  );
+}
+
 export default function Calendar() {
   const now = today();
-  const list = upcoming(now);
-  const next = list.find((f) => f.great) ?? list[0];
-  const away = daysUntil(now, next.date);
-  const months = [];
-  for (const f of list) {
-    const m = MONTH(f.date);
-    if (months.at(-1)?.month !== m) months.push({ month: m, feasts: [] });
-    months.at(-1).feasts.push(f);
-  }
+  const [ym, setYm] = useState([+now.slice(0, 4), +now.slice(5, 7)]);
+  const [picked, setPicked] = useState(now);
+  const [year, month] = ym;
+  const go = (n) => setYm(([y, m]) => { const t = y * 12 + (m - 1) + n; return [Math.floor(t / 12), (t % 12) + 1]; });
+  const weeks = monthGrid(year, month);
+  const great = upcoming(now).filter((f) => f.great);
+  const next = great[0];
+
   return (
-    <>
-      <section className="card next-feast">
-        <p className="kicker-sm">Next Great Feast</p>
-        <h2>{next.name}</h2>
-        <p className="when">{longDate(next.date)} · {away === 0 ? 'today' : away === 1 ? 'tomorrow' : `in ${away} days`}</p>
-        <p>{next.text}</p>
-      </section>
-
-      <section className="card">
-        <h2>The coming year</h2>
-        <p className="muted small">{ORTHODOXY.calendarNote}</p>
-        {months.map(({ month, feasts }) => (
-          <div key={month} className="month">
-            <h3>{month}</h3>
-            <ul className="feasts">
-              {feasts.map((f) => (
-                <li key={f.date + f.name} className={f.great ? 'great' : undefined}>
-                  <span className="date">{longDate(f.date).replace(/, \d{4}$/, '')}</span>
-                  <span>{f.name}{f.great && <span className="badge">Great Feast</span>}</span>
-                </li>
-              ))}
-            </ul>
+    <div className="cal-layout">
+      <div className="cal-main">
+        <section className="card cal" aria-label={`${MONTHS[month - 1]} ${year}`}>
+          <div className="cal-head">
+            <button className="round" onClick={() => go(-1)} aria-label="Previous month">‹</button>
+            <h2>{MONTHS[month - 1]} {year}</h2>
+            <button className="round" onClick={() => go(1)} aria-label="Next month">›</button>
           </div>
-        ))}
-      </section>
+          {(year !== +now.slice(0, 4) || month !== +now.slice(5, 7)) && (
+            <button className="link today-link" onClick={() => { setYm([+now.slice(0, 4), +now.slice(5, 7)]); setPicked(now); }}>Back to today</button>
+          )}
+          <div className="cal-grid" role="grid">
+            {WEEKDAYS.map((w) => <div key={w} className="cal-wd" role="columnheader">{w}</div>)}
+            {weeks.flat().map((d) => {
+              const f = feastsOn(d);
+              const s = saintsOn(d);
+              const fast = fastOn(d);
+              const out = +d.slice(5, 7) !== month;
+              const cls = ['cal-day', out && 'out', d === now && 'today', d === picked && 'picked', f.some((x) => x.great) && 'great', fast && `fast-${fast.kind}`].filter(Boolean).join(' ');
+              const label = [longDate(d), ...f.map((x) => x.name), ...s.map((x) => x.name), fast?.name].filter(Boolean).join('. ');
+              return (
+                <button key={d} className={cls} role="gridcell" aria-label={label} aria-pressed={d === picked} onClick={() => setPicked(d)}>
+                  <span className="num">{+d.slice(8)}</span>
+                  {f[0] && <span className="cal-feast">{f[0].name.replace(/\s*\(.*\)$/, '')}</span>}
+                  {!f[0] && s[0] && <span className="cal-saint">{s[0].name}</span>}
+                  {(f.length + s.length > 1) && <span className="more">+{f.length + s.length - 1}</span>}
+                </button>
+              );
+            })}
+          </div>
+          <ul className="cal-key" aria-label="Key">
+            <li><span className="sw great" /> Great Feast</li>
+            <li><span className="sw season" /> Fasting season</li>
+            <li><span className="sw day" /> Fast day</li>
+            <li><span className="sw free" /> No fasting</li>
+          </ul>
+          <p className="muted small">{ORTHODOXY.calendarNote.replace('on the dates below', 'on the dates shown here')}</p>
+        </section>
+        <DayDetail date={picked} />
+      </div>
 
-      <section className="card">
-        <h2>Fasting seasons</h2>
-        <dl className="fasts">
-          {ORTHODOXY.fasts.map(([when, text]) => (
-            <div key={when}><dt>{when}</dt><dd>{text}</dd></div>
-          ))}
-        </dl>
-      </section>
-    </>
+      <aside className="cal-side" aria-labelledby="holidays">
+        <section className="card next-feast">
+          <p className="kicker-sm">Next Great Feast</p>
+          <h2>{next.name}</h2>
+          <p className="when">{longDate(next.date)} · {away(daysUntil(now, next.date)).toLowerCase()}</p>
+        </section>
+        <section className="card">
+          <h2 id="holidays">Important holidays</h2>
+          <ul className="holidays">
+            {great.map((f) => (
+              <li key={f.date + f.name}>
+                <button className="link" onClick={() => { setYm([+f.date.slice(0, 4), +f.date.slice(5, 7)]); setPicked(f.date); }}>
+                  <span className="hd-date"><b>{MONTHS[+f.date.slice(5, 7) - 1].slice(0, 3)}</b><span>{+f.date.slice(8)}</span></span>
+                  <span className="hd-name">{f.name}<span className="muted">{away(daysUntil(now, f.date))}</span></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="card">
+          <h2>Fasting seasons</h2>
+          <dl className="fasts">
+            {ORTHODOXY.fasts.map(([when, text]) => <div key={when}><dt>{when}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </section>
+      </aside>
+    </div>
   );
 }
