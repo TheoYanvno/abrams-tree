@@ -54,7 +54,7 @@ TOPICS = [
     'saint saints holy martyr martyrs',
 ]
 
-KIND = {'bible': 'Scripture', 'prayer': 'Prayer', 'saint': 'Saint', 'story': 'Literature', 'lesson': 'Lesson', 'feast': 'Feast', 'intro': 'Book'}
+KIND = {'bible': 'Scripture', 'prayer': 'Prayer', 'saint': 'Saint', 'story': 'Literature', 'proof': 'Proof', 'lesson': 'Lesson', 'feast': 'Feast', 'intro': 'Book'}
 
 
 def stem(w):
@@ -105,6 +105,8 @@ def content_docs():
         yield {'k': 'saint', 'title': s['name'], 'url': f"#saints/saint/{s['id']}", 'text': s['blurb'] or s['life'], 'more': f"{s['kind']} {s['place']} {s['life']} {s['known']}"}
     for s in c['stories']:
         yield {'k': 'story', 'title': s['title'], 'url': f"#stories/story/{s['id']}", 'text': s['story'], 'more': f"{s['kindLabel']} {s['scripture']}"}
+    for p in c.get('proofs', []):
+        yield {'k': 'proof', 'title': p['title'], 'url': f"#proof/find/{p['id']}", 'text': p['summary'], 'more': f"{p['kindLabel']} {p['confirms']} {p['by']} {p['where']}"}
     for lesson in c['lessons']:
         yield {'k': 'lesson', 'title': f"Week {lesson['week']}: {lesson['title']}", 'url': f"#read/week/{lesson['week']}", 'text': lesson['text']}
     for f in c['feasts']:

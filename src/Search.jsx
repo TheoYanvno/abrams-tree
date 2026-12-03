@@ -4,7 +4,7 @@ import { prepare, search } from './lib/search.js';
 // Search everything: the whole Bible (World English Bible) and the app's prayers, saints, literature, lessons and
 // feasts. The index is built ahead of time by tools/build_search_index.py and loaded the first time you search.
 
-const KINDS = [['', 'Everything'], ['bible', 'Scripture'], ['prayer', 'Prayers'], ['saint', 'Saints'], ['story', 'Literature'], ['lesson', 'Lessons'], ['feast', 'Feasts']];
+const KINDS = [['', 'Everything'], ['bible', 'Scripture'], ['prayer', 'Prayers'], ['saint', 'Saints'], ['story', 'Literature'], ['proof', 'Proof'], ['lesson', 'Lessons'], ['feast', 'Feasts']];
 const EXAMPLES = ['How do I overcome fear?', 'comfort in grief', 'prayer for the sick', 'forgiveness', 'St. Nicholas', 'the good shepherd'];
 let cached = null;
 

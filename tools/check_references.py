@@ -75,6 +75,8 @@ def texts():
         yield f"prayer {p['id']}", json.dumps(p['scripture'], ensure_ascii=False) + ' ' + p['origin'] + ' ' + p['how']
     for s in CONTENT['stories']:
         yield f"story {s['id']}", f"{s['story']} {s['scripture']} {s['history']}"
+    for p in CONTENT.get('proofs', []):
+        yield f"proof {p['id']}", p['summary'] + ' ' + ' '.join(f'{b} {c}' for b, c in p['read'])
     for lesson in CONTENT['lessons']:
         yield f"lesson week {lesson['week']}", lesson['ref'] or ''
     for f in CONTENT['feasts']:
