@@ -13,6 +13,6 @@ test('every discovery says what, who, where, what it confirms and where the rese
     for (const [book, ch] of p.read) assert.ok(bookById(book) && ch >= 1 && ch <= bookById(book).chapters, `${p.id} ${book} ${ch}`);
   }
   for (const k of Object.keys(PROOF_KINDS)) assert.ok(PROOFS.some((p) => p.kind === k), k);
-  assert.ok(PROOFS.length >= 25);
+  assert.ok(PROOFS.length >= 100);
   assert.match(proofById('tel-dan').summary, /House of David/);
 });

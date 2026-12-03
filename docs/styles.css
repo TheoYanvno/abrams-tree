@@ -769,7 +769,7 @@ blockquote { border-left-color: var(--gold); }
 .pc-confirms { font-size: .92rem; color: #4e3a2a; }
 .pc-by { font-size: .8rem; color: #7a6450; margin-top: auto; }
 .proof-emblem { width: 34px; height: 34px; padding: 6px; border-radius: 50%; fill: none; stroke: #fff3dc; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; background: #7d1d18; flex: none; }
-.proof-emblem.k-events { background: #5a4022; } .proof-emblem.k-places { background: #3f6b48; } .proof-emblem.k-gospels { background: #2f4f6e; } .proof-emblem.k-text { background: #4a3560; }
+.proof-emblem.k-events { background: #5a4022; } .proof-emblem.k-places { background: #3f6b48; } .proof-emblem.k-gospels { background: #2f4f6e; } .proof-emblem.k-text { background: #4a3560; } .proof-emblem.k-witnesses { background: #6b4a12; }
 .proof-head { display: flex; gap: 14px; align-items: center; margin: 8px 0 12px; }
 .proof-head .proof-emblem { width: 56px; height: 56px; padding: 11px; }
 .proof-head h1 { margin: 2px 0 0; }

@@ -9,12 +9,14 @@ const EMBLEM = {
   events: <path d="M4 20h16M6 20V9l3-3 3 3 3-3 3 3v11M10 20v-5h4v5" />,
   places: <><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></>,
   gospels: <path d="M12 3v18M7 8h10M5 21h14" />,
+  witnesses: <><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M15 9l-6 6M9 9h6v6" opacity="0" /><path d="M8.5 9h7M8.5 12h7M8.5 15h4" /><path d="M5 17a3 3 0 0 1 3-3h11" /></>,
   text: <><path d="M6 4h9l3 3v13H6z" /><path d="M9 10h6M9 13h6M9 16h4" /></>,
 };
 const Emblem = ({ kind }) => <svg className={`proof-emblem k-${kind}`} viewBox="0 0 24 24" aria-hidden="true">{EMBLEM[kind]}</svg>;
 const readLink = ([book, chapter]) => <a key={`${book}${chapter}`} className="chip" href={`#bible/${book}/${chapter}`}>📖 {book} {chapter}</a>;
 
 function Find({ p }) {
+  const w = p.kind === 'witnesses';
   return (
     <article className="proof-page">
       <a className="back" href="#proof">‹ All discoveries</a>
@@ -28,8 +30,8 @@ function Find({ p }) {
       <p className="proof-summary">{p.summary}</p>
       <dl className="proof-facts">
         <dt>What it confirms</dt><dd>{p.confirms}</dd>
-        <dt>Found</dt><dd>{p.found}</dd>
-        <dt>By</dt><dd>{p.by}</dd>
+        <dt>{w ? 'Handed down' : 'Found'}</dt><dd>{p.found}</dd>
+        <dt>{w ? 'Written by' : 'By'}</dt><dd>{p.by}</dd>
         <dt>Where it is now</dt><dd>{p.where}</dd>
         <dt>The research</dt><dd>{p.research}</dd>
         {p.note && <><dt>Still debated</dt><dd>{p.note}</dd></>}
@@ -48,8 +50,8 @@ export default function Proof({ route = {} }) {
   return (
     <div className="proof">
       <p className="proof-intro">
-        {PROOFS.length} discoveries by archaeologists, universities and museums that confirm the people, places and events of the
-        Bible, and ancient copies that show its words were handed down faithfully. Each one says who found it, where it is
+        {PROOFS.length} discoveries and records by archaeologists, universities and museums that confirm the people, places and events of the
+        Bible, Roman and Jewish historians who wrote about Jesus, and ancient copies that show its words were handed down faithfully. Each one says who found it, where it is
         now and where the research was published.
       </p>
       <div className="chips" role="group" aria-label="Kind of discovery">

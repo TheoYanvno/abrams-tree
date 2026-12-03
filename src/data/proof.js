@@ -4,18 +4,21 @@
 // published. Each says honestly how far it goes: a find can confirm that a king reigned or a city stood where the
 // Bible says; it cannot prove a miracle. Where scholars still argue over a find, the entry says so.
 
+import { MORE_PROOFS } from './proofMore.js';
+
 export const PROOF_KINDS = {
-  kings: { label: 'Kings and Rulers', note: 'Kings of Israel and Judah, and the foreign kings around them, named in their own inscriptions.' },
+  kings: { label: 'People', note: 'Kings, prophets and officials of the Bible, and the foreign kings around them, named in their own inscriptions and seals.' },
   events: { label: 'Events', note: 'Wars, sieges and exiles the Bible tells of, recorded by Israel\'s neighbours or found in the ground.' },
   places: { label: 'Places', note: 'Cities, pools and buildings the Bible describes, found where it says they were.' },
   gospels: { label: 'The Gospels and Acts', note: 'People and places of the New Testament confirmed by inscriptions and excavations.' },
+  witnesses: { label: 'Ancient Historians', note: 'Roman and Jewish writers outside the Bible who mention Jesus and the first Christians.' },
   text: { label: 'The Text Itself', note: 'Ancient copies of Scripture that show the Bible was handed down faithfully.' },
 };
 
 const P = (id, title, kind, objectDate, found, by, where, summary, confirms, read, research, note = '') =>
   ({ id, title, kind, objectDate, found, by, where, summary, confirms, read, research, note });
 
-export const PROOFS = [
+const BASE = [
   // Kings and rulers
   P('tel-dan', 'The "House of David" Inscription', 'kings', 'About 840 BC', '1993–1994, at Tel Dan in northern Israel',
     'Avraham Biran and the Nelson Glueck School of Biblical Archaeology, Hebrew Union College–Jewish Institute of Religion',
@@ -204,6 +207,9 @@ export const PROOFS = [
     'The New Testament as one book by the 300s, and the Septuagint the Church used.', [['Matthew', 1]],
     'The Codex Sinaiticus Project (British Library, Leipzig University, St. Catherine\'s Monastery, National Library of Russia), 2009; D. C. Parker, Codex Sinaiticus (2010).'),
 ];
+
+/** Every discovery, grouped by kind in the order of PROOF_KINDS. */
+export const PROOFS = Object.keys(PROOF_KINDS).flatMap((k) => [...BASE, ...MORE_PROOFS].filter((p) => p.kind === k));
 
 export const proofById = (id) => PROOFS.find((p) => p.id === id);
 
