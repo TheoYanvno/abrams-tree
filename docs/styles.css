@@ -751,6 +751,7 @@ blockquote { border-left-color: var(--gold); }
 
 /* saint pictures: Doré engravings, and drawings toned to match them */
 .saint-icon.engraving { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; background: #e8dcc0; border: 1px solid #8a6a3a; }
+.saint-icon.callot { object-position: center 45%; filter: sepia(.35) contrast(1.08); }
 .saint-icon.drawn .ink { filter: grayscale(1) sepia(.55) contrast(1.35) brightness(.98); }
 .saint-icon.drawn { background: #e8dcc0; }
 .lit-art.engraving { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 30%; border: 1px solid #8a6a3a; }

@@ -94,7 +94,7 @@ React, JavaScript, SVG, the Notifications API, iCalendar files, bible-api.com, N
 
 ## Credits
 
-Built with help from AI coding tools; every feature is reviewed and tested before it ships. Prayers are the traditional prayers of the Church in our own English wording, verses are from the World English Bible (public domain), and prayers marked "Written for AbrahamsTree" are new. Illustrations are engravings by Gustave Doré from *La Grande Bible de Tours* (1866, public domain); scans compiled by Felix Just, S.J., derived from AionianBible.org by Nainoia Inc.
+Built with help from AI coding tools; every feature is reviewed and tested before it ships. Prayers are the traditional prayers of the Church in our own English wording, verses are from the World English Bible (public domain), and prayers marked "Written for AbrahamsTree" are new. Illustrations are engravings by Gustave Doré from *La Grande Bible de Tours* (1866, public domain); scans compiled by Felix Just, S.J., derived from AionianBible.org by Nainoia Inc. Saint portraits are etchings by Jacques Callot (1592–1635), mostly from *Les Images de tous les saints et saintes de l'année* (1636), from the Metropolitan Museum of Art's open-access collection (CC0) via Wikimedia Commons; the source page of each is listed in `src/data/saintArtCredits.json`.
 
 ## License
 
