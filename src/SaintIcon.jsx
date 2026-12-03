@@ -6,6 +6,7 @@ import { category } from './lib/saints.js';
 import { SAINT_PLATES } from './data/saintPlates.js';
 import { plate, plateImage } from './lib/dore.js';
 import { SAINT_PRINTS } from './data/saintPrints.js';
+import { SAINT_ICONS } from './data/saintIcons.js';
 
 const SKIN = { light: '#d9a777', olive: '#c48d5c', dark: '#6f4428' };
 const HAIR = { white: '#ece7dc', grey: '#a39d93', brown: '#5b3a22', dark: '#2a1a12', red: '#7a3b1c' };
@@ -240,7 +241,8 @@ export const saintPlate = (id) => (SAINT_PLATES[id] ? plate(SAINT_PLATES[id]) : 
 export const saintPrint = (id) => (SAINT_PRINTS[id] ? { title: SAINT_PRINTS[id], src: `saints/${id}.webp` } : null);
 
 /**
- * The picture of one saint: Jacques Callot's etching where there is one, then Doré's engraving where the saint is in
+ * The picture of one saint: Jacques Callot's etching where there is one, then a classic icon or old painting, then
+ * Doré's engraving where the saint is in
  * a Bible scene, otherwise a portrait drawn in the same ink-and-paper manner. `id` is the saint's id in
  * src/data/saints.js.
  */
@@ -248,6 +250,11 @@ export default function SaintIcon({ id, label, className = 'saint-icon' }) {
   const c = saintPrint(id);
   if (c) {
     return <img className={`${className} engraving callot`} src={c.src} alt={label ? `${label}: ${c.title}, etching by Jacques Callot` : ''} title={`${c.title}, Jacques Callot`} loading="lazy" />;
+  }
+  const ic = SAINT_ICONS[id];
+  if (ic) {
+    const by = [ic.artist, ic.date].filter(Boolean).join(', ') || 'public domain';
+    return <img className={`${className} engraving icon-art`} src={`saints/${id}.webp`} alt={label ? `${label}: icon (${by})` : ''} title={by} loading="lazy" />;
   }
   const p = saintPlate(id);
   if (p) {
