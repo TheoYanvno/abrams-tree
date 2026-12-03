@@ -15,6 +15,7 @@ const TAB_ICON = {
   all: <path d="M3 6.5c3-1.4 6-1.4 9 .5 3-1.9 6-1.9 9-.5V19c-3-1.4-6-1.4-9 .5-3-1.9-6-1.9-9-.5zM12 7v12.5" />,
   tradition: <path d="M12 3v18M7 7.5h10M8.5 4.5h7M8 16l8-2" />,
   early: <><path d="M6 4h12v16H6z" /><path d="M12 7v10M9 9.5q6-3 6 1t-6 1M9 10l6 6M15 10l-6 6" /></>,
+  books: <><path d="M6 3.5h11a1 1 0 0 1 1 1V20H7a1 1 0 0 1-1-1z" /><path d="M8.5 3.5V20M12.5 8v5M10.5 10h4M18 10h2v3h-2" /></>,
   legend: <><path d="M12 3l7 3v6q0 6-7 9-7-3-7-9V6z" /><path d="M12 7v10M8.5 11h7" /></>,
   folk: <ellipse cx="12" cy="12.5" rx="6" ry="8" />,
 };
@@ -39,7 +40,7 @@ function Story({ s, onRead }) {
       <div className="ptext"><p>{s.story}</p></div>
       <h3>Where it comes from</h3><p>{s.source}</p>
       <h3>Scripture</h3><p>{s.scripture}</p>
-      <h3>Is it history?</h3><p>{s.history}</p>
+      <h3>{s.kind === 'books' ? 'Its place in the Church' : 'Is it history?'}</h3><p>{s.history}</p>
       <p className="muted small">{KINDS[s.kind].label}: {KINDS[s.kind].note} Retold for AbrahamsTree.</p>
     </article>
   );
@@ -131,7 +132,7 @@ export default function Stories({ route = {} }) {
         <aside className="lit-right">
           <section className="side-box">
             <h2 className="side-head plain">ⓘ About This Section</h2>
-            <p>Stories Christians have told for centuries about God, Christ and the Holy Spirit beyond the pages of the Bible: the Church's holy traditions, early Christian writings, legends of the saints and folk customs. Each one says honestly what kind of story it is.</p>
+            <p>Stories Christians have told for centuries about God, Christ and the Holy Spirit beyond the pages of the Bible: the Church's holy traditions, early Christian writings, ancient books outside the Bible like the Book of Enoch, legends of the saints and folk customs. Each one says honestly what kind of story it is.</p>
           </section>
           <section className="side-box">
             <h2 className="side-head plain">📖 Your Reading</h2>
