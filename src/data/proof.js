@@ -5,13 +5,14 @@
 // Bible says; it cannot prove a miracle. Where scholars still argue over a find, the entry says so.
 
 import { MORE_PROOFS } from './proofMore.js';
+import { EXTRA_PROOFS } from './proofExtra.js';
 
 export const PROOF_KINDS = {
   kings: { label: 'People', note: 'Kings, prophets and officials of the Bible, and the foreign kings around them, named in their own inscriptions and seals.' },
   events: { label: 'Events', note: 'Wars, sieges and exiles the Bible tells of, recorded by Israel\'s neighbours or found in the ground.' },
   places: { label: 'Places', note: 'Cities, pools and buildings the Bible describes, found where it says they were.' },
   gospels: { label: 'The Gospels and Acts', note: 'People and places of the New Testament confirmed by inscriptions and excavations.' },
-  witnesses: { label: 'Ancient Historians', note: 'Roman and Jewish writers outside the Bible who mention Jesus and the first Christians.' },
+  witnesses: { label: 'Ancient Writers', note: 'Jewish, Greek, Roman and early Christian writers outside the Bible who confirm its people and events, and who mention Jesus and the first Christians.' },
   text: { label: 'The Text Itself', note: 'Ancient copies of Scripture that show the Bible was handed down faithfully.' },
 };
 
@@ -209,7 +210,7 @@ const BASE = [
 ];
 
 /** Every discovery, grouped by kind in the order of PROOF_KINDS. */
-export const PROOFS = Object.keys(PROOF_KINDS).flatMap((k) => [...BASE, ...MORE_PROOFS].filter((p) => p.kind === k));
+export const PROOFS = Object.keys(PROOF_KINDS).flatMap((k) => [...BASE, ...MORE_PROOFS, ...EXTRA_PROOFS].filter((p) => p.kind === k));
 
 export const proofById = (id) => PROOFS.find((p) => p.id === id);
 

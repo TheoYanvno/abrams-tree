@@ -781,3 +781,5 @@ blockquote { border-left-color: var(--gold); }
 .proof-read .chip { text-decoration: none; }
 .proof-limits p { margin: .5em 0; }
 @media (max-width: 640px) { .proof-facts { grid-template-columns: 1fr; gap: 2px; } .proof-facts dd { margin-bottom: 10px; } }
+.proof-search { width: 100%; max-width: 640px; margin: 4px 0 2px; padding: 10px 16px; border: 1px solid #d9c18c; border-radius: 999px; background: #fffdf7; font: inherit; color: var(--ink); }
+.proof-search:focus { outline: 2px solid #b0832f; outline-offset: 1px; }

@@ -43,17 +43,22 @@ function Find({ p }) {
 
 export default function Proof({ route = {} }) {
   const [kind, setKind] = useState('');
+  const [q, setQ] = useState('');
   const one = route.kind === 'find' ? proofById(route.id) : null;
   if (one) return <div className="proof"><Find p={one} /></div>;
-  const list = PROOFS.filter((p) => !kind || p.kind === kind);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const text = (p) => `${p.title} ${p.summary} ${p.confirms} ${p.by} ${p.where} ${p.read.map((r) => r.join(' ')).join(' ')}`.toLowerCase();
+  const list = PROOFS.filter((p) => (!kind || p.kind === kind) && words.every((w) => text(p).includes(w)));
 
   return (
     <div className="proof">
       <p className="proof-intro">
-        {PROOFS.length} discoveries and records by archaeologists, universities and museums that confirm the people, places and events of the
-        Bible, Roman and Jewish historians who wrote about Jesus, and ancient copies that show its words were handed down faithfully. Each one says who found it, where it is
-        now and where the research was published.
+        {PROOFS.length} discoveries and records that confirm the people, places and events of the Bible: finds by archaeologists,
+        universities and museums, ancient writers outside the Bible, and ancient copies that show its words were handed down
+        faithfully. Each one says who found it, where it is now and where the research was published.
       </p>
+      <input className="proof-search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+        placeholder="Search the discoveries (e.g. Pilate, Jeremiah, Dead Sea, Acts 18)…" aria-label="Search the discoveries" />
       <div className="chips" role="group" aria-label="Kind of discovery">
         <button className={!kind ? 'chip on' : 'chip'} onClick={() => setKind('')}>All</button>
         {Object.entries(PROOF_KINDS).map(([k, v]) => (
@@ -61,6 +66,8 @@ export default function Proof({ route = {} }) {
         ))}
       </div>
       {kind && <p className="muted">{PROOF_KINDS[kind].note}</p>}
+      <p className="muted small">{list.length} shown</p>
+      {!list.length && <p className="muted">Nothing matches that search.</p>}
       <div className="proof-grid">
         {list.map((p) => (
           <a key={p.id} className="proof-card" href={`#proof/find/${p.id}`}>
