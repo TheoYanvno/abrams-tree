@@ -1,12 +1,13 @@
-// Builds the paperback covers of the four AbrahamsTree Study Bible volumes for Amazon KDP: back, spine
-// and front as one PDF each, 6 x 9 trim, black-and-white interior on white paper, 0.125 in bleed all round.
+// Builds the paperback and hardcover covers of the five AbrahamsTree Study Bible volumes for Amazon KDP: back,
+// spine and front as one PDF each, 6 x 9 trim, black-and-white interior on white paper. Each also gets a
+// flattened copy ("(flat)"), one 300 DPI image of the same size, for when KDP's previewer stalls.
 // The spine width comes from each volume's page count, so run `npm run book` first.
 //
 // The front is framed like a leather-bound Bible: a gold title, Gustave Doré's engraving of Abraham and the
 // three angels at Mamre (1866, public domain; the Old Testament image of the Holy Trinity) toned in gold, the
 // book's features on a parchment strip (no QR code or app for now). KDP adds the barcode at the bottom right
 // of the back, so that corner stays clear. Run with `npm run cover`; it writes
-// book/AbrahamsTree Study Bible - Volume N - cover.pdf.
+// book/AbrahamsTree Study Bible - Volume N - paperback cover.pdf and ... - hardcover cover.pdf.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -21,8 +22,15 @@ const QRCode = require('./vendor/qrcode/index.js');
 const QRLevel = require('./vendor/qrcode/QRErrorCorrectLevel.js');
 
 const AUTHOR = 'Theo Yanvno';
-const TRIM_W = 6, TRIM_H = 9, BLEED = 0.125, PER_PAGE = 0.002252;          // KDP: white paper, inches per page
-const H = 2 * BLEED + TRIM_H;
+const TRIM_W = 6, TRIM_H = 9, PER_PAGE = 0.002252;                          // KDP: white paper, inches per page
+// The two editions. Paperback: 0.125 in bleed all round, spine = pages x 0.002252 in. Hardcover (case laminate):
+// each board is the trim plus 5 mm wide and 6 mm high, the printed case wraps 15 mm round every board edge, the
+// spine adds a 4.8 mm case allowance, and nothing important may sit in the 0.4 in hinge beside the spine.
+const MM = 1 / 25.4;
+const EDITIONS = {
+  paperback: { edge: 0.125, boardW: TRIM_W, boardH: TRIM_H, spine: (n) => n * PER_PAGE, hinge: 0 },
+  hardcover: { edge: 15 * MM, boardW: TRIM_W + 5 * MM, boardH: TRIM_H + 6 * MM, spine: (n) => n * PER_PAGE + 4.8 * MM, hinge: 0.4 },
+};
 const NAME = 'AbrahamsTree Study Bible';
 const ART = pathToFileURL(resolve('tools/data/cover/abraham-three-angels.jpg')).href;
 const APP_SHOT = pathToFileURL(resolve('tools/data/cover/app-home.jpg')).href;
@@ -66,11 +74,17 @@ const FEATURES = [
   ['calendar', 'A Year of Daily Readings'],
 ];
 
-const coverHtml = (v, pages, info) => {
-  const SPINE = pages * PER_PAGE;
-  const W = 2 * BLEED + 2 * TRIM_W + SPINE;
-  const FRONT_X = BLEED + TRIM_W + SPINE;
-  return { W, SPINE, html: `<!doctype html><html><head><meta charset="utf-8"><title>${NAME} - Volume ${v} - cover</title><style>
+const coverHtml = (v, pages, info, ed = EDITIONS.paperback) => {
+  const SPINE = ed.spine(pages);
+  const W = 2 * ed.edge + 2 * ed.boardW + SPINE, H = 2 * ed.edge + ed.boardH;
+  // Each 6 x 9 design sits centred on its board; on a hardcover its frame keeps clear of the hinge.
+  const OX = (ed.boardW - TRIM_W) / 2, OY = (ed.boardH - TRIM_H) / 2;
+  const BACK_X = ed.edge + OX, FRONT_X = ed.edge + ed.boardW + SPINE + OX, TOP = ed.edge + OY;
+  const hingeIn = Math.max(0, ed.hinge - OX + 0.02);
+  const fFrame = `left:${Math.max(0.18, hingeIn).toFixed(3)}in;top:0.18in;right:0.18in;bottom:0.18in`;
+  const bFrame = `left:0.22in;top:0.22in;right:${Math.max(0.22, hingeIn).toFixed(3)}in;bottom:0.22in`;
+  const crossL = Math.max(0.36, hingeIn + 0.04).toFixed(3);
+  return { W, H, SPINE, html: `<!doctype html><html><head><meta charset="utf-8"><title>${NAME} - Volume ${v} - cover</title><style>
 @page { size: ${W}in ${H}in; margin: 0; }
 html, body { margin: 0; }
 body { width: ${W}in; height: ${H}in; position: relative; overflow: hidden; color: #f3e3b8;
@@ -82,7 +96,7 @@ body { width: ${W}in; height: ${H}in; position: relative; overflow: hidden; colo
 .frame::after { content: ""; position: absolute; inset: 0.06in; border: 0.8px solid #d4ad55; border-radius: 0.08in; }
 .ocross { position: absolute; }
 /* front */
-.front { position: absolute; left: ${FRONT_X}in; top: ${BLEED}in; width: ${TRIM_W}in; height: ${TRIM_H}in; text-align: center; }
+.front { position: absolute; left: ${FRONT_X}in; top: ${TOP}in; width: ${TRIM_W}in; height: ${TRIM_H}in; text-align: center; }
 .title { position: absolute; top: 0.56in; left: 0; right: 0; font-size: 47pt; font-weight: bold; letter-spacing: 0.005em; line-height: 1; }
 .title span { position: relative; color: #ecc96f; }
 .title .shade { position: absolute; left: 0; right: 0; top: 0.025in; color: #1e0705; }
@@ -107,13 +121,13 @@ body { width: ${W}in; height: ${H}in; position: relative; overflow: hidden; colo
 .free { position: absolute; top: 7.92in; left: 4.25in; width: 1.55in; font-size: 7pt; line-height: 1.2; color: #f3e3b8; font-style: italic; }
 .by { position: absolute; bottom: 0.38in; left: 0; right: 0; font-size: 15pt; letter-spacing: 0.3em; text-transform: uppercase; color: #e9c66e; }
 /* spine */
-.spine { position: absolute; left: ${BLEED + TRIM_W}in; top: 0; width: ${SPINE}in; height: ${H}in; background: linear-gradient(90deg, #3e0d0a, #5c1712 50%, #3e0d0a);
+.spine { position: absolute; left: ${ed.edge + ed.boardW}in; top: 0; width: ${SPINE}in; height: ${H}in; background: linear-gradient(90deg, #3e0d0a, #5c1712 50%, #3e0d0a);
   border-left: 1px solid #d4ad55; border-right: 1px solid #d4ad55; box-sizing: border-box; }
-.spine .txt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; font-size: ${Math.min(13, SPINE * 72 * 0.5).toFixed(1)}pt; letter-spacing: 0.12em; color: #ecc96f; }
-.spine .ocross { left: 50%; top: 0.55in; transform: translateX(-50%); }
-.spine .num { position: absolute; left: 0; right: 0; bottom: 0.6in; text-align: center; font-size: ${Math.min(15, SPINE * 72 * 0.6).toFixed(1)}pt; color: #ecc96f; }
+.spine .txt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; font-size: ${Math.min(13, SPINE * 72 * 0.42).toFixed(1)}pt; letter-spacing: 0.12em; color: #ecc96f; }
+.spine .ocross { left: 50%; top: ${(0.55 + ed.edge - 0.125).toFixed(3)}in; transform: translateX(-50%); }
+.spine .num { position: absolute; left: 0; right: 0; bottom: ${(0.6 + ed.edge - 0.125).toFixed(3)}in; text-align: center; font-size: ${Math.min(15, SPINE * 72 * 0.6).toFixed(1)}pt; color: #ecc96f; }
 /* back */
-.back { position: absolute; left: ${BLEED}in; top: ${BLEED}in; width: ${TRIM_W}in; height: ${TRIM_H}in; }
+.back { position: absolute; left: ${BACK_X}in; top: ${TOP}in; width: ${TRIM_W}in; height: ${TRIM_H}in; }
 .back .inner { position: absolute; left: 0.62in; right: 0.62in; top: 0.75in; }
 .back h2 { font-size: 21pt; margin: 0 0 0.12in; color: #ecc96f; font-weight: bold; }
 .back p { font-size: 10.6pt; line-height: 1.48; margin: 0 0 0.12in; color: #f3e3b8; }
@@ -124,7 +138,7 @@ body { width: ${W}in; height: ${H}in; position: relative; overflow: hidden; colo
 .back .credit { position: absolute; left: 0.62in; right: 2.6in; bottom: 0.38in; font-size: 6.6pt; color: #cdb98a; font-style: italic; }
 </style></head><body>
 <div class="back">
-  <div class="frame" style="left:0.22in;top:0.22in;right:0.22in;bottom:0.22in"></div>
+  <div class="frame" style="${bFrame}"></div>
   <div class="inner">
     <h2>${info.backTitle}</h2>
     <p>${info.backIntro}</p>
@@ -137,8 +151,8 @@ body { width: ${W}in; height: ${H}in; position: relative; overflow: hidden; colo
 </div>
 <div class="spine">${cross(`${Math.min(0.3, SPINE - 0.1).toFixed(3)}in`)}<div class="txt">AbrahamsTree Study Bible &nbsp;·&nbsp; ${AUTHOR}</div><div class="num">${v}</div></div>
 <div class="front">
-  <div class="frame" style="left:0.18in;top:0.18in;right:0.18in;bottom:0.18in"></div>
-  ${cross('0.34in', 'left:0.36in;top:0.34in')}
+  <div class="frame" style="${fFrame}"></div>
+  ${cross('0.34in', `left:${crossL}in;top:0.34in`)}
   ${cross('0.34in', 'right:0.36in;top:0.34in')}
   <div class="title"><span class="shade">AbrahamsTree</span><span>AbrahamsTree</span></div>
   ${branch}
@@ -200,11 +214,20 @@ for (let v = 1; v <= 5; v++) {
     const ws = WEEKS.slice((v - 1) * 13, v * 13);
     info = readingInfo(v, { weeks: `${(v - 1) * 13 + 1}–${v * 13}`, from: label(ws[0].days[0].chapters[0].book), to: label(ws.at(-1).days.at(-1).chapters.at(-1).book) });
   }
-  const { W, SPINE, html } = coverHtml(v, pages, info);
-  const base = `book/${NAME} - Volume ${v} - cover`;
-  await writeFile(`${base}.html`, html);
-  await page.goto(pathToFileURL(resolve(`${base}.html`)).href, { waitUntil: 'load' });
-  await page.pdf({ path: `${base}.pdf`, width: `${W}in`, height: `${H}in`, printBackground: true, preferCSSPageSize: true });
-  console.log(`Volume ${v}: ${pages} pages, spine ${SPINE.toFixed(4)} in, cover ${W.toFixed(4)} x ${H} in → ${base}.pdf`);
+  for (const [edition, ed] of Object.entries(EDITIONS)) {
+    if (edition === 'hardcover' && (pages < 75 || pages > 550)) { console.log(`Volume ${v}: ${pages} pages is outside KDP's hardcover range (75–550)`); continue; }
+    const { W, H, SPINE, html } = coverHtml(v, pages, info, ed);
+    const base = `book/${NAME} - Volume ${v} - ${edition} cover`;
+    await writeFile(`${base}.html`, html);
+    await page.goto(pathToFileURL(resolve(`${base}.html`)).href, { waitUntil: 'load' });
+    await page.pdf({ path: `${base}.pdf`, width: `${W}in`, height: `${H}in`, printBackground: true, preferCSSPageSize: true });
+    // A flattened copy (one 300 DPI image, same size) for when KDP's previewer stalls on the layered PDF.
+    try {
+      execFileSync('pdftoppm', ['-r', '300', '-jpeg', '-jpegopt', 'quality=95', '-singlefile', `${base}.pdf`, `${base}-flat`]);
+      execFileSync('img2pdf', ['--pagesize', `${(W * 72).toFixed(2)}ptx${(H * 72).toFixed(2)}pt`, '--imgsize', '300dpi', '-o', `${base} (flat).pdf`, `${base}-flat.jpg`]);
+      execFileSync('rm', ['-f', `${base}-flat.jpg`]);
+    } catch { console.log('  (pdftoppm and img2pdf are needed for the flattened copy)'); }
+    console.log(`Volume ${v} ${edition}: ${pages} pages, spine ${SPINE.toFixed(4)} in, cover ${W.toFixed(4)} x ${H.toFixed(4)} in → ${base}.pdf`);
+  }
 }
 await browser.close();

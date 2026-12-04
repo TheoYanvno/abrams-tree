@@ -5,7 +5,7 @@ import { longDate, daysUntil } from './lib/calendar.js';
 import { today } from './lib/plans.js';
 import SaintIcon from './SaintIcon.jsx';
 
-// The Saints: a cream page like an illuminated book, with stained-glass windows over the title, a search, ways to
+// The Saints: a cream page like an illuminated book, with Doré's Last Supper over the title, a search, ways to
 // sort (feast day, kind of saint, A–Z), the saints whose feasts come next, and a card for every saint.
 // #saints lists them; #saints/saint/<id> opens one.
 
@@ -20,29 +20,6 @@ const Laurel = ({ flip }) => (
     ))}
   </svg>
 );
-
-// A stained-glass window: a pointed arch of leaded panes around a haloed figure.
-const PANES = ['#b8322a', '#2f5e9e', '#d9a43c', '#3f7d4f', '#7d3f8e', '#c45a2a'];
-function Window({ seed = 0 }) {
-  const c = (i) => PANES[(i + seed) % PANES.length];
-  return (
-    <svg className="glass" viewBox="0 0 100 180" aria-hidden="true">
-      <defs><clipPath id={`arch${seed}`}><path d="M6 180V60Q6 8 50 4q44 4 44 56v120z" /></clipPath></defs>
-      <g clipPath={`url(#arch${seed})`}>
-        <rect width="100" height="180" fill="#e8d9b5" />
-        {Array.from({ length: 9 }, (_, r) => Array.from({ length: 5 }, (_, q) => (
-          <rect key={`${r}${q}`} x={q * 20} y={r * 20} width="20" height="20" fill={c(r * 5 + q)} opacity=".55" stroke="#3a2a1a" strokeWidth="1.4" />
-        )))}
-        <circle cx="50" cy="54" r="22" fill="#f3d37a" stroke="#3a2a1a" strokeWidth="2" />
-        <circle cx="50" cy="56" r="10" fill="#e9c39a" stroke="#3a2a1a" strokeWidth="1.4" />
-        <path d="M24 180q2-80 26-108q24 28 26 108z" fill={c(1)} stroke="#3a2a1a" strokeWidth="2" />
-        <path d="M38 180q2-60 12-92q10 32 12 92z" fill={c(2)} stroke="#3a2a1a" strokeWidth="1.6" />
-        <path d="M44 98l6-8 6 8-6 22z" fill="#f3d37a" stroke="#3a2a1a" strokeWidth="1.2" />
-      </g>
-      <path d="M6 180V60Q6 8 50 4q44 4 44 56v120" fill="none" stroke="#b08a3a" strokeWidth="5" />
-    </svg>
-  );
-}
 
 function SaintCard({ s, note }) {
   return (
@@ -108,13 +85,11 @@ export default function Saints({ route = {} }) {
   return (
     <div className="saints-page">
       <header className="saints-hero">
-        <Window seed={0} />
+        <img className="hero-art" src="dore/202.jpg" alt="The Last Supper, engraving by Gustave Doré" />
         <div className="saints-title">
-          <svg className="arc" viewBox="0 0 160 40" aria-hidden="true"><path d="M10 38Q80-8 150 38" fill="none" stroke="currentColor" strokeWidth="2.5" /><path d="M80 8v26M71 16h18" stroke="currentColor" strokeWidth="3.5" /></svg>
           <div className="title-row"><Laurel /><h1>Saints</h1><Laurel flip /></div>
           <p>Explore the lives, virtues, and feasts of the saints.</p>
         </div>
-        <Window seed={3} />
       </header>
 
       <div className="saints-tools">
